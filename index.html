@@ -27,7 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 @keyframes twinkle{0%{opacity:.45}100%{opacity:.95}}
 
 #musicbtn{position:fixed;top:1rem;right:1rem;z-index:10;background:rgba(23,26,69,.82);backdrop-filter:blur(4px);border:1px solid var(--gold);color:var(--gold);font-size:.9rem;padding:.5rem 1rem;border-radius:2rem;cursor:pointer}
-header{position:relative;z-index:1;min-height:92vh;display:grid;place-content:center;gap:1.2rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
+header{position:relative;z-index:1;min-height:100vh;display:grid;place-content:center;gap:1.2rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
 h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.1;margin:0}
 h1{font-size:clamp(2.8rem,11vw,6rem);text-shadow:0 4px 28px rgba(255,200,102,.25)}
 h2{font-size:1.8rem;margin-bottom:1.2rem}
@@ -52,6 +52,13 @@ footer{position:relative;z-index:1;padding:3rem 1rem 1.5rem;background:var(--sky
 #photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem;border:2px solid rgba(255,200,102,.4);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease}
 #photos img:hover{transform:scale(1.03)}
 .divider{width:4rem;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto}
+
+/* Hide everything until midnight */
+body.locked #reveal-content,
+body.locked #go,
+body.locked #musicbtn {
+  display: none !important;
+}
 
 /* Tiny donation block at the very end */
 #tiny-donation{
@@ -102,7 +109,7 @@ dialog b{display:block;font:600 3.5rem Fraunces,serif;color:var(--gold)}
 dialog button{margin-top:1.2rem}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <div id="stars" aria-hidden="true"></div>
 <audio id="bg-song" src="song.mpeg" loop preload="auto"></audio>
@@ -118,55 +125,57 @@ dialog button{margin-top:1.2rem}
   <button id="go">Light up the sky</button>
 </header>
 
-<section class="letter">
-  <h2>I’m sorry</h2>
-  <div class="divider"></div>
-  <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
-  <p>I am truly sorry. Please forgive me, in your own time.</p>
-  <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
-  <p class="tagline" style="margin-top:1rem">If I could restart the clock a thousand times, I’d still choose you every single midnight.</p>
-</section>
+<div id="reveal-content">
+  <section class="letter">
+    <h2>I’m sorry</h2>
+    <div class="divider"></div>
+    <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
+    <p>I am truly sorry. Please forgive me, in your own time.</p>
+    <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
+    <p class="tagline" style="margin-top:1rem">If I could restart the clock a thousand times, I’d still choose you every single midnight.</p>
+  </section>
 
-<div id="photos"></div>
+  <div id="photos"></div>
 
-<section class="alt-sec">
-  <h2>Open when…</h2>
-  <p class="sub-quote" style="margin-bottom:1.2rem">A little pocket of comfort whenever you need me.</p>
-  <div id="openwhen-btns"></div>
-  <p id="openwhen-note" aria-live="polite">Tap a card to read a note.</p>
-</section>
+  <section class="alt-sec">
+    <h2>Open when…</h2>
+    <p class="sub-quote" style="margin-bottom:1.2rem">A little pocket of comfort whenever you need me.</p>
+    <div id="openwhen-btns"></div>
+    <p id="openwhen-note" aria-live="polite">Tap a card to read a note.</p>
+  </section>
 
-<section>
-  <h2>Will you go on a date with me?</h2>
-  <div class="divider"></div>
-  <p>Second week of January. The day is a surprise, so keep a little room for me.</p>
-  <p style="margin-top:.8rem">And on your special day, don’t forget to wear the jhumka I gifted you.</p>
-  <p class="tagline" style="margin-top:1rem">Just you, me, a new year, and no rush at all.</p>
-</section>
+  <section>
+    <h2>Will you go on a date with me?</h2>
+    <div class="divider"></div>
+    <p>Second week of January. The day is a surprise, so keep a little room for me.</p>
+    <p style="margin-top:.8rem">And on your special day, don’t forget to wear the jhumka I gifted you.</p>
+    <p class="tagline" style="margin-top:1rem">Just you, me, a new year, and no rush at all.</p>
+  </section>
 
-<section class="alt-sec">
-  <h2>Twelve little promises</h2>
-  <div id="months"></div>
-  <p id="promise" aria-live="polite">Pick a month to open its promise.</p>
-</section>
+  <section class="alt-sec">
+    <h2>Twelve little promises</h2>
+    <div id="months"></div>
+    <p id="promise" aria-live="polite">Pick a month to open its promise.</p>
+  </section>
 
-<footer>
-  <h2>To us, in 2027</h2>
-  <div class="divider"></div>
-  <p id="note"></p>
-  <p style="margin-top:1.2rem"><button id="usbtn" hidden>See our days together</button></p>
+  <footer>
+    <h2>To us, in 2027</h2>
+    <div class="divider"></div>
+    <p id="note"></p>
+    <p style="margin-top:1.2rem"><button id="usbtn" hidden>See our days together</button></p>
 
-  <!-- Very tiny donation note at the very end -->
-  <div id="tiny-donation">
-    <div class="don-title">DONATION</div>
-    <div class="upi-row">
-      <span>UPI: <span id="upi-num">8100256199</span></span>
-      <button id="copy-upi" type="button">copy</button>
+    <!-- Very tiny donation note at the very end -->
+    <div id="tiny-donation">
+      <div class="don-title">DONATION</div>
+      <div class="upi-row">
+        <span>UPI: <span id="upi-num">8100256199</span></span>
+        <button id="copy-upi" type="button">copy</button>
+      </div>
+      <p>“ajj mera bhala kar do mai aage jake or 3 logon ka bhala karunga”</p>
+      <p style="margin-top:.35rem;color:rgba(255,243,228,.7)">“jokes apart Happy New Year both, iss saal and ane wale saalon thoda kaam badmashi and ek dusre par jyada focus karo aage badho”</p>
     </div>
-    <p>“ajj mera bhala kar do mai aage jake or 3 logon ka bhala karunga”</p>
-    <p style="margin-top:.35rem;color:rgba(255,243,228,.7)">“Jokes apart, Happy New Year to you both! Iss saal aur aane wale saalon mein thodi kam badmashi karna, ek dusre par zyada focus karna aur life mein saath aage badhna. May this year treat you both gently and bring endless happiness, peace, and prosperity into your lives.”</p>
-  </div>
-</footer>
+  </footer>
+</div>
 
 <dialog id="us">
   <h2>Us, so far</h2>
@@ -203,10 +212,11 @@ OPEN_WHEN.forEach((item)=>{
 
 const cv=fx, g=cv.getContext("2d");
 let bits=[];
+let unlocked=false;
 function size(){cv.width=innerWidth; cv.height=innerHeight} size(); onresize=size;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function burst(x,y){
-  if(calm) return;
+  if(calm || !unlocked) return;
   const c=["#ffc866","#ff8fab","#fff3e4","#8fd3ff"][Math.random()*4|0];
   for(let i=0;i<70;i++){const a=Math.random()*6.28,s=Math.random()*5+1; bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c})}
 }
@@ -236,7 +246,7 @@ musicBtn.onclick=()=>{
   }
 };
 
-document.getElementById("top").onclick=()=>{ show(3); if(song.paused) startSong(); };
+document.getElementById("top").onclick=()=>{ if(!unlocked) return; show(3); if(song.paused) startSong(); };
 
 // Copy UPI button
 const copyBtn = document.getElementById("copy-upi");
@@ -270,17 +280,29 @@ function openUs(){
 }
 usbtn.onclick=openUs;
 
+function revealAll(){
+  if(unlocked) return;
+  unlocked = true;
+  document.body.classList.remove("locked");
+  count.textContent="Happy New Year!";
+  line.textContent="2027 is here, and it’s ours.";
+  if(usbtn.hidden){usbtn.hidden=false;}
+  show(20);
+}
+
 const target=new Date(2027,0,1).getTime();
-let waiting=Date.now()<target;
 function tick(){
   const d=target-Date.now();
-  if(d<=0){count.textContent="Happy New Year!"; line.textContent="2027 is here, and it’s ours."; if(usbtn.hidden){usbtn.hidden=false; openUs()} if(waiting){waiting=false; show(20)} return}
+  if(d<=0){
+    revealAll();
+    return;
+  }
   const s=Math.ceil(d/1000), pad=n=>String(n).padStart(2,"0");
   const days=s/86400|0;
   count.textContent=(days?days+"d ":"")+pad(s/3600%24|0)+"h "+pad(s/60%60|0)+"m "+pad(s%60)+"s";
 }
 tick(); setInterval(tick,1000);
-if(location.hash==="#preview"){usbtn.hidden=false; openUs()}
+if(location.hash==="#preview"){revealAll(); openUs()}
 </script>
 </body>
 </html>
