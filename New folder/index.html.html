@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our New Year, 2027</title>
+<meta name="claude:search" content="A New Year 2027 greeting page for a couple. It counts down to midnight, launches fireworks when the sky is tapped, and offers little promises for each month to open. Deep blue night sky with gold and pink.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#171a45;--low:#3b2a63;--ink:#fff3e4;--gold:#ffc866;--rose:#ff8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:1.05rem/1.6 Karla,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+header{min-height:90vh;display:grid;place-content:center;gap:1.4rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
+h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(2.8rem,11vw,6rem)}
+h2{font-size:1.8rem;margin-bottom:1.2rem}
+p{margin:0 auto;max-width:34rem}
+#count{font:300 clamp(2rem,9vw,4rem) Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+button{font:700 1rem Karla,sans-serif;color:var(--ink);background:none;border:1px solid var(--rose);border-radius:2rem;padding:.7rem 1.3rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#go{background:var(--rose);color:var(--sky);justify-self:center}
+section{padding:3.5rem 1rem;background:var(--low)}
+#months{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:36rem;margin:0 auto 1.5rem}
+#months button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--sky)}
+#promise{font:300 1.5rem/1.4 Fraunces,serif;min-height:4.5rem}
+footer{padding:3rem 1rem;background:var(--sky)}
+.letter p{margin-bottom:1rem;font:300 1.2rem/1.7 Fraunces,serif}
+#photos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem}
+#photos:empty{display:none}
+#photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem}
+dialog{width:min(92vw,26rem);padding:2rem 1.2rem;border:1px solid var(--gold);border-radius:1.5rem;background:var(--sky);color:var(--ink);text-align:center}
+dialog::backdrop{background:#0b0d2bcc}
+dialog b{display:block;font:600 3.5rem Fraunces,serif;color:var(--gold)}
+dialog button{margin-top:1.2rem}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header id="top">
+  <h1 id="names"></h1>
+  <p id="line">Another year is almost here, and it’s ours.</p>
+  <div id="count" role="timer"></div>
+  <button id="go">Light up the sky</button>
+</header>
+<section class="letter">
+  <h2>I’m sorry</h2>
+  <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
+  <p>I am truly sorry. Please forgive me, in your own time.</p>
+  <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
+</section>
+<div id="photos"></div>
+<section>
+  <h2>Will you go on a date with me?</h2>
+  <p>Second week of January. The day is a surprise, so keep a little room for me.</p>
+  <p>And on your special day, don’t forget to wear the jhumka I gifted you.</p>
+</section>
+<section>
+  <h2>Twelve little promises</h2>
+  <div id="months"></div>
+  <p id="promise" aria-live="polite">Pick a month to open its promise.</p>
+</section>
+<footer><h2>To us, in 2027</h2><p id="note"></p><p><button id="usbtn" hidden>See our days together</button></p></footer>
+<dialog id="us">
+  <h2>Us, so far</h2>
+  <b id="since"></b><p>days since 22 September 2023</p>
+  <b id="next"></b><p id="nextlabel"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+// Change these for your couple
+const COUPLE = "Uttam & Deebyasa";
+const NOTE = "Thank you for every ordinary day you made special. Here’s to more chai, more long walks and more laughing at nothing.";
+const PROMISES = ["A slow breakfast together, phones away.","One handwritten letter each.","A day trip somewhere new.","Cook a dish neither of us has tried.","An evening walk every week of the month.","Dance in the first good rain.","A movie night with the other one choosing.","Say thank you for one small thing daily.","Take a photo worth framing.","Light diyas and make a wish together.","Revisit the place where we began.","Read these again and plan the next twelve."];
+
+names.textContent = COUPLE; note.textContent = NOTE;
+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").forEach((m,i)=>{
+  const b=document.createElement("button"); b.textContent=m; b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{[...months.children].forEach(c=>c.setAttribute("aria-pressed",c===b)); promise.textContent=PROMISES[i]; burst(innerWidth/2,innerHeight*.3)};
+  months.append(b);
+});
+
+const cv=fx, g=cv.getContext("2d");
+let bits=[];
+function size(){cv.width=innerWidth; cv.height=innerHeight} size(); onresize=size;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(x,y){
+  if(calm) return;
+  const c=["#ffc866","#ff8fab","#fff3e4","#8fd3ff"][Math.random()*4|0];
+  for(let i=0;i<70;i++){const a=Math.random()*6.28,s=Math.random()*5+1; bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c})}
+}
+(function draw(){
+  g.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(p=>p.life>0);
+  for(const p of bits){p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.98; p.life-=.014; g.globalAlpha=Math.max(p.life,0); g.fillStyle=p.c; g.fillRect(p.x,p.y,3,3)}
+  requestAnimationFrame(draw);
+})();
+function show(n=5){for(let i=0;i<n;i++) setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*300)}
+document.getElementById("top").onclick=()=>show(3);
+
+// Photos yahan add ki gayi hain
+const PHOTOS = [
+  "photo1.jpeg",
+  "photo2.jpeg",
+  "photo3.jpeg"
+];
+PHOTOS.forEach(src=>{const im=new Image(); im.src=src; im.alt="Us"; photos.append(im)});
+
+function openUs(){
+  const n=new Date(), today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  let y=n.getFullYear(); if(Date.UTC(y,8,22)<today) y++;
+  const left=Math.round((Date.UTC(y,8,22)-today)/864e5);
+  since.textContent=Math.round((today-Date.UTC(2023,8,22))/864e5);
+  next.textContent=left||"Today!";
+  const k=y-2023, nth=k+(["th","st","nd","rd"][k%100>10&&k%100<14?0:k%10]||"th");
+  nextlabel.textContent=left?"days until our "+nth+" anniversary":"Happy "+nth+" anniversary!";
+  if(!us.open) us.showModal();
+}
+usbtn.onclick=openUs;
+
+const target=new Date(2027,0,1).getTime();
+let waiting=Date.now()<target;
+function tick(){
+  const d=target-Date.now();
+  if(d<=0){count.textContent="Happy New Year!"; line.textContent="2027 is here, and it’s ours."; if(usbtn.hidden){usbtn.hidden=false; openUs()} if(waiting){waiting=false; show(20)} return}
+  const s=Math.ceil(d/1000), pad=n=>String(n).padStart(2,"0");
+  const days=s/86400|0;
+  count.textContent=(days?days+"d ":"")+pad(s/3600%24|0)+"h "+pad(s/60%60|0)+"m "+pad(s%60)+"s";
+}
+tick(); setInterval(tick,1000);
+if(location.hash==="#preview"){usbtn.hidden=false; openUs()}
+</script>
+</body>
+</html>
