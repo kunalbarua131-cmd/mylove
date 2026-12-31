@@ -5,32 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our New Year, 2027</title>
 <meta name="claude:search" content="A New Year 2027 greeting page for a couple. It counts down to midnight, launches fireworks when the sky is tapped, and offers little promises for each month to open. Deep blue night sky with gold and pink.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--sky:#171a45;--low:#3b2a63;--ink:#fff3e4;--gold:#ffc866;--rose:#ff8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sky);color:var(--ink);font:1.05rem/1.6 Karla,sans-serif;text-align:center}
+body{margin:0;background:var(--sky);color:var(--ink);font:1.05rem/1.6 Karla,sans-serif;text-align:center;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* Subtle twinkling stars */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
+  radial-gradient(1.5px 1.5px at 20% 30%, #fff3e4, transparent),
+  radial-gradient(1px 1px at 40% 70%, #ffc866, transparent),
+  radial-gradient(1.5px 1.5px at 70% 20%, #fff3e4, transparent),
+  radial-gradient(1px 1px at 85% 60%, #ff8fab, transparent),
+  radial-gradient(1.5px 1.5px at 10% 80%, #fff3e4, transparent),
+  radial-gradient(1px 1px at 55% 45%, #ffc866, transparent),
+  radial-gradient(1.5px 1.5px at 90% 15%, #fff3e4, transparent),
+  radial-gradient(1px 1px at 30% 12%, #8fd3ff, transparent);
+  animation:twinkle 4s ease-in-out infinite alternate;opacity:.75}
+@keyframes twinkle{0%{opacity:.45}100%{opacity:.95}}
+
 #musicbtn{position:fixed;top:1rem;right:1rem;z-index:10;background:rgba(23,26,69,.82);backdrop-filter:blur(4px);border:1px solid var(--gold);color:var(--gold);font-size:.9rem;padding:.5rem 1rem;border-radius:2rem;cursor:pointer}
-header{min-height:90vh;display:grid;place-content:center;gap:1.4rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
+header{position:relative;z-index:1;min-height:92vh;display:grid;place-content:center;gap:1.2rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
 h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(2.8rem,11vw,6rem)}
+h1{font-size:clamp(2.8rem,11vw,6rem);text-shadow:0 4px 28px rgba(255,200,102,.25)}
 h2{font-size:1.8rem;margin-bottom:1.2rem}
 p{margin:0 auto;max-width:34rem}
+.tagline{font:300 italic clamp(1.15rem,4vw,1.5rem)/1.4 Fraunces,serif;color:var(--gold);margin:.2rem auto}
+.sub-quote{font:300 1rem/1.6 Karla,sans-serif;color:rgba(255,243,228,.85)}
 #count{font:300 clamp(2rem,9vw,4rem) Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-button{font:700 1rem Karla,sans-serif;color:var(--ink);background:none;border:1px solid var(--rose);border-radius:2rem;padding:.7rem 1.3rem;cursor:pointer}
+button{font:700 1rem Karla,sans-serif;color:var(--ink);background:none;border:1px solid var(--rose);border-radius:2rem;padding:.7rem 1.3rem;cursor:pointer;transition:transform .15s ease, background .2s ease}
+button:hover{transform:translateY(-2px)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#go{background:var(--rose);color:var(--sky);justify-self:center}
-section{padding:3.5rem 1rem;background:var(--low)}
-#months{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:36rem;margin:0 auto 1.5rem}
-#months button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--sky)}
-#promise{font:300 1.5rem/1.4 Fraunces,serif;min-height:4.5rem}
-footer{padding:3rem 1rem;background:var(--sky)}
+#go{background:var(--rose);color:var(--sky);justify-self:center;box-shadow:0 0 22px rgba(255,143,171,.4)}
+section{position:relative;z-index:1;padding:3.5rem 1rem;background:var(--low)}
+.alt-sec{background:rgba(23,26,69,.92)}
+#months,#openwhen-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:36rem;margin:0 auto 1.5rem}
+#months button[aria-pressed=true],#openwhen-btns button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--sky)}
+#promise,#openwhen-note{font:300 1.45rem/1.45 Fraunces,serif;min-height:4.5rem;padding:1rem;border:1px solid rgba(255,200,102,.25);border-radius:1.2rem;background:rgba(23,26,69,.35);max-width:34rem;margin:0 auto}
+footer{position:relative;z-index:1;padding:3rem 1rem 1.5rem;background:var(--sky)}
 .letter p{margin-bottom:1rem;font:300 1.2rem/1.7 Fraunces,serif}
-#photos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem}
+.mini-hearts{color:var(--rose);letter-spacing:.5rem;margin-bottom:1rem;font-size:1.1rem}
+#photos{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;padding:2.5rem 1rem;background:rgba(23,26,69,.5)}
 #photos:empty{display:none}
-#photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem}
+#photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem;border:2px solid rgba(255,200,102,.4);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease}
+#photos img:hover{transform:scale(1.03)}
+.divider{width:4rem;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto}
+
+/* Tiny donation block at the very end */
+#tiny-donation{
+  margin:3.5rem auto 0;
+  padding-top:1.5rem;
+  border-top:1px dashed rgba(255,243,228,.12);
+  max-width:26rem;
+  font-size:.62rem;
+  line-height:1.55;
+  color:rgba(255,243,228,.55);
+  letter-spacing:.03em;
+}
+#tiny-donation .don-title{
+  font-size:.55rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:.75;
+  margin-bottom:.25rem;
+}
+#tiny-donation .upi-row{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  margin:.2rem 0 .45rem;
+  color:var(--ink);
+  opacity:.8;
+  font-weight:700;
+  font-size:.65rem;
+}
+#copy-upi{
+  font-size:.52rem;
+  padding:.12rem .45rem;
+  border:1px solid rgba(255,200,102,.45);
+  color:var(--gold);
+  border-radius:1rem;
+  background:none;
+}
+#tiny-donation p{
+  font-size:.6rem;
+  margin:.2rem auto;
+  max-width:24rem;
+}
+
 dialog{width:min(92vw,26rem);padding:2rem 1.2rem;border:1px solid var(--gold);border-radius:1.5rem;background:var(--sky);color:var(--ink);text-align:center}
 dialog::backdrop{background:#0b0d2bcc}
 dialog b{display:block;font:600 3.5rem Fraunces,serif;color:var(--gold)}
@@ -39,51 +104,101 @@ dialog button{margin-top:1.2rem}
 </head>
 <body>
 
+<div id="stars" aria-hidden="true"></div>
 <audio id="bg-song" src="song.mpeg" loop preload="auto"></audio>
 <button id="musicbtn" aria-pressed="false">♪ Play song</button>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <header id="top">
+  <div class="mini-hearts">✦ ♥ ✦</div>
   <h1 id="names"></h1>
-  <p id="line">Another year is almost here, and it’s ours.</p>
+  <p class="tagline">“You are my Dec 31st, and I’m your Jan 1st.”</p>
+  <p id="line">Every ending leads me back to you, and every new beginning starts with us.</p>
   <div id="count" role="timer"></div>
   <button id="go">Light up the sky</button>
 </header>
+
 <section class="letter">
   <h2>I’m sorry</h2>
+  <div class="divider"></div>
   <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
   <p>I am truly sorry. Please forgive me, in your own time.</p>
   <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
+  <p class="tagline" style="margin-top:1rem">If I could restart the clock a thousand times, I’d still choose you every single midnight.</p>
 </section>
+
 <div id="photos"></div>
+
+<section class="alt-sec">
+  <h2>Open when…</h2>
+  <p class="sub-quote" style="margin-bottom:1.2rem">A little pocket of comfort whenever you need me.</p>
+  <div id="openwhen-btns"></div>
+  <p id="openwhen-note" aria-live="polite">Tap a card to read a note.</p>
+</section>
+
 <section>
   <h2>Will you go on a date with me?</h2>
+  <div class="divider"></div>
   <p>Second week of January. The day is a surprise, so keep a little room for me.</p>
-  <p>And on your special day, don’t forget to wear the jhumka I gifted you.</p>
+  <p style="margin-top:.8rem">And on your special day, don’t forget to wear the jhumka I gifted you.</p>
+  <p class="tagline" style="margin-top:1rem">Just you, me, a new year, and no rush at all.</p>
 </section>
-<section>
+
+<section class="alt-sec">
   <h2>Twelve little promises</h2>
   <div id="months"></div>
   <p id="promise" aria-live="polite">Pick a month to open its promise.</p>
 </section>
-<footer><h2>To us, in 2027</h2><p id="note"></p><p><button id="usbtn" hidden>See our days together</button></p></footer>
+
+<footer>
+  <h2>To us, in 2027</h2>
+  <div class="divider"></div>
+  <p id="note"></p>
+  <p style="margin-top:1.2rem"><button id="usbtn" hidden>See our days together</button></p>
+
+  <!-- Very tiny donation note at the very end -->
+  <div id="tiny-donation">
+    <div class="don-title">DONATION</div>
+    <div class="upi-row">
+      <span>UPI: <span id="upi-num">8100256199</span></span>
+      <button id="copy-upi" type="button">copy</button>
+    </div>
+    <p>“ajj mera bhala kar do mai aage jake or 3 logon ka bhala karunga”</p>
+    <p style="margin-top:.35rem;color:rgba(255,243,228,.7)">“jokes apart Happy New Year both, iss saal and ane wale saalon thoda kaam badmashi and ek dusre par jyada focus karo aage badho”</p>
+  </div>
+</footer>
+
 <dialog id="us">
   <h2>Us, so far</h2>
   <b id="since"></b><p>days since 22 September 2023</p>
   <b id="next"></b><p id="nextlabel"></p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
+
 <script>
 // Change these for your couple
 const COUPLE = "Uttam & Deebyasa";
-const NOTE = "Thank you for every ordinary day you made special. Here’s to more chai, more long walks and more laughing at nothing.";
+const NOTE = "Thank you for every ordinary day you made special. Here’s to more chai, more long walks, less overthinking, and more laughing at nothing.";
 const PROMISES = ["A slow breakfast together, phones away.","One handwritten letter each.","A day trip somewhere new.","Cook a dish neither of us has tried.","An evening walk every week of the month.","Dance in the first good rain.","A movie night with the other one choosing.","Say thank you for one small thing daily.","Take a photo worth framing.","Light diyas and make a wish together.","Revisit the place where we began.","Read these again and plan the next twelve."];
+const OPEN_WHEN = [
+  {label:"You miss me", note:"Close your eyes for five seconds. I’m probably thinking about your smile right now too. Text me “chai?” whenever."},
+  {label:"You’re upset", note:"Take a deep breath. I’m always on your team—never against you. Let’s talk it out softly, not silently."},
+  {label:"You can’t sleep", note:"Count all the little things we haven’t done yet: late-night walks, rainy drives, and every New Year waiting for us."}
+];
 
 names.textContent = COUPLE; note.textContent = NOTE;
 "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").forEach((m,i)=>{
   const b=document.createElement("button"); b.textContent=m; b.setAttribute("aria-pressed","false");
   b.onclick=()=>{[...months.children].forEach(c=>c.setAttribute("aria-pressed",c===b)); promise.textContent=PROMISES[i]; burst(innerWidth/2,innerHeight*.3)};
   months.append(b);
+});
+
+const owBtns = document.getElementById("openwhen-btns");
+const owNote = document.getElementById("openwhen-note");
+OPEN_WHEN.forEach((item)=>{
+  const b=document.createElement("button"); b.textContent=item.label; b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{[...owBtns.children].forEach(c=>c.setAttribute("aria-pressed",c===b)); owNote.textContent=item.note; burst(innerWidth/2,innerHeight*.45)};
+  owBtns.append(b);
 });
 
 const cv=fx, g=cv.getContext("2d");
@@ -122,6 +237,18 @@ musicBtn.onclick=()=>{
 };
 
 document.getElementById("top").onclick=()=>{ show(3); if(song.paused) startSong(); };
+
+// Copy UPI button
+const copyBtn = document.getElementById("copy-upi");
+copyBtn.onclick=()=>{
+  const num = document.getElementById("upi-num").textContent;
+  navigator.clipboard?.writeText(num).then(()=>{
+    copyBtn.textContent="copied!";
+    setTimeout(()=>copyBtn.textContent="copy",1500);
+  }).catch(()=>{
+    copyBtn.textContent="8100256199";
+  });
+};
 
 // Photos
 const PHOTOS = [
