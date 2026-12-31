@@ -11,27 +11,9 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sky);color:var(--ink);font:1.05rem/1.6 Karla,sans-serif;text-align:center}
-
-/* Background Video Styling */
-#bg-video{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  object-fit:cover;
-  z-index:-2;
-  pointer-events:none;
-}
-#bg-overlay{
-  position:fixed;
-  inset:0;
-  background:linear-gradient(rgba(23,26,69,.62) 40%, rgba(59,42,99,.78));
-  z-index:-1;
-  pointer-events:none;
-}
-
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-header{min-height:90vh;display:grid;place-content:center;gap:1.4rem;padding:2rem 1rem;background:transparent;cursor:pointer}
+#musicbtn{position:fixed;top:1rem;right:1rem;z-index:10;background:rgba(23,26,69,.82);backdrop-filter:blur(4px);border:1px solid var(--gold);color:var(--gold);font-size:.9rem;padding:.5rem 1rem;border-radius:2rem;cursor:pointer}
+header{min-height:90vh;display:grid;place-content:center;gap:1.4rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
 h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.1;margin:0}
 h1{font-size:clamp(2.8rem,11vw,6rem)}
 h2{font-size:1.8rem;margin-bottom:1.2rem}
@@ -40,13 +22,13 @@ p{margin:0 auto;max-width:34rem}
 button{font:700 1rem Karla,sans-serif;color:var(--ink);background:none;border:1px solid var(--rose);border-radius:2rem;padding:.7rem 1.3rem;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #go{background:var(--rose);color:var(--sky);justify-self:center}
-section{padding:3.5rem 1rem;background:rgba(59,42,99,.72);backdrop-filter:blur(2px)}
+section{padding:3.5rem 1rem;background:var(--low)}
 #months{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:36rem;margin:0 auto 1.5rem}
 #months button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--sky)}
 #promise{font:300 1.5rem/1.4 Fraunces,serif;min-height:4.5rem}
-footer{padding:3rem 1rem;background:rgba(23,26,69,.78)}
+footer{padding:3rem 1rem;background:var(--sky)}
 .letter p{margin-bottom:1rem;font:300 1.2rem/1.7 Fraunces,serif}
-#photos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem;background:rgba(23,26,69,.45)}
+#photos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem}
 #photos:empty{display:none}
 #photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem}
 dialog{width:min(92vw,26rem);padding:2rem 1.2rem;border:1px solid var(--gold);border-radius:1.5rem;background:var(--sky);color:var(--ink);text-align:center}
@@ -57,12 +39,8 @@ dialog button{margin-top:1.2rem}
 </head>
 <body>
 
-<!-- Background Video -->
-<video id="bg-video" autoplay loop muted playsinline>
-  <source src="video_1.mpeg" type="video/mpeg">
-  <source src="video_1.mpeg" type="video/mp4">
-</video>
-<div id="bg-overlay" aria-hidden="true"></div>
+<audio id="bg-song" src="song.mpeg" loop preload="auto"></audio>
+<button id="musicbtn" aria-pressed="false">♪ Play song</button>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <header id="top">
@@ -124,9 +102,28 @@ function burst(x,y){
   requestAnimationFrame(draw);
 })();
 function show(n=5){for(let i=0;i<n;i++) setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*300)}
-document.getElementById("top").onclick=()=>show(3);
 
-// Photos yahan add ki gayi hain
+// Song play/pause logic
+const song = document.getElementById("bg-song");
+const musicBtn = document.getElementById("musicbtn");
+function startSong(){
+  song.play().then(()=>{
+    musicBtn.textContent="❚❚ Pause song";
+    musicBtn.setAttribute("aria-pressed","true");
+  }).catch(()=>{});
+}
+musicBtn.onclick=()=>{
+  if(song.paused){ startSong(); }
+  else{
+    song.pause();
+    musicBtn.textContent="♪ Play song";
+    musicBtn.setAttribute("aria-pressed","false");
+  }
+};
+
+document.getElementById("top").onclick=()=>{ show(3); if(song.paused) startSong(); };
+
+// Photos
 const PHOTOS = [
   "photo1.jpeg",
   "photo2.jpeg",
