@@ -3,180 +3,649 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our New Year, 2027</title>
-<meta name="claude:search" content="A New Year 2027 greeting page for a couple. It counts down to midnight, launches fireworks when the sky is tapped, and offers little promises for each month to open. Deep blue night sky with gold and pink.">
+<title>Our New Year, 2027 — Uttam &amp; Deebyasa</title>
+<meta name="description" content="A New Year 2027 midnight surprise for Uttam & Deebyasa.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky:#171a45;--low:#3b2a63;--ink:#fff3e4;--gold:#ffc866;--rose:#ff8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{
+  color-scheme:dark;
+  --sky:#12143a;
+  --mid:#1d1f54;
+  --low:#3b2a63;
+  --deep:#0a0c24;
+  --ink:#fff3e4;
+  --gold:#ffc866;
+  --rose:#ff8fab;
+  --aqua:#8fd3ff;
+  --lav:#c8b6ff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sky);color:var(--ink);font:1.05rem/1.6 Karla,sans-serif;text-align:center;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-
-/* Subtle twinkling stars */
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
-  radial-gradient(1.5px 1.5px at 20% 30%, #fff3e4, transparent),
-  radial-gradient(1px 1px at 40% 70%, #ffc866, transparent),
-  radial-gradient(1.5px 1.5px at 70% 20%, #fff3e4, transparent),
-  radial-gradient(1px 1px at 85% 60%, #ff8fab, transparent),
-  radial-gradient(1.5px 1.5px at 10% 80%, #fff3e4, transparent),
-  radial-gradient(1px 1px at 55% 45%, #ffc866, transparent),
-  radial-gradient(1.5px 1.5px at 90% 15%, #fff3e4, transparent),
-  radial-gradient(1px 1px at 30% 12%, #8fd3ff, transparent);
-  animation:twinkle 4s ease-in-out infinite alternate;opacity:.75}
-@keyframes twinkle{0%{opacity:.45}100%{opacity:.95}}
-
-#musicbtn{position:fixed;top:1rem;right:1rem;z-index:10;background:rgba(23,26,69,.82);backdrop-filter:blur(4px);border:1px solid var(--gold);color:var(--gold);font-size:.9rem;padding:.5rem 1rem;border-radius:2rem;cursor:pointer}
-header{position:relative;z-index:1;min-height:100vh;display:grid;place-content:center;gap:1.2rem;padding:2rem 1rem;background:linear-gradient(var(--sky) 45%,var(--low));cursor:pointer}
-h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(2.8rem,11vw,6rem);text-shadow:0 4px 28px rgba(255,200,102,.25)}
-h2{font-size:1.8rem;margin-bottom:1.2rem}
-p{margin:0 auto;max-width:34rem}
-.tagline{font:300 italic clamp(1.15rem,4vw,1.5rem)/1.4 Fraunces,serif;color:var(--gold);margin:.2rem auto}
-.sub-quote{font:300 1rem/1.6 Karla,sans-serif;color:rgba(255,243,228,.85)}
-#count{font:300 clamp(2rem,9vw,4rem) Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-button{font:700 1rem Karla,sans-serif;color:var(--ink);background:none;border:1px solid var(--rose);border-radius:2rem;padding:.7rem 1.3rem;cursor:pointer;transition:transform .15s ease, background .2s ease}
-button:hover{transform:translateY(-2px)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#go{background:var(--rose);color:var(--sky);justify-self:center;box-shadow:0 0 22px rgba(255,143,171,.4)}
-section{position:relative;z-index:1;padding:3.5rem 1rem;background:var(--low)}
-.alt-sec{background:rgba(23,26,69,.92)}
-#months,#openwhen-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:36rem;margin:0 auto 1.5rem}
-#months button[aria-pressed=true],#openwhen-btns button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--sky)}
-#promise,#openwhen-note{font:300 1.45rem/1.45 Fraunces,serif;min-height:4.5rem;padding:1rem;border:1px solid rgba(255,200,102,.25);border-radius:1.2rem;background:rgba(23,26,69,.35);max-width:34rem;margin:0 auto}
-footer{position:relative;z-index:1;padding:3rem 1rem 1.5rem;background:var(--sky)}
-.letter p{margin-bottom:1rem;font:300 1.2rem/1.7 Fraunces,serif}
-.mini-hearts{color:var(--rose);letter-spacing:.5rem;margin-bottom:1rem;font-size:1.1rem}
-#photos{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;padding:2.5rem 1rem;background:rgba(23,26,69,.5)}
-#photos:empty{display:none}
-#photos img{width:min(100%,18rem);aspect-ratio:4/5;object-fit:cover;border-radius:9rem 9rem .5rem .5rem;border:2px solid rgba(255,200,102,.4);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease}
-#photos img:hover{transform:scale(1.03)}
-.divider{width:4rem;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto}
-
-/* Hide everything until midnight */
-body.locked #reveal-content,
-body.locked #go,
-body.locked #musicbtn {
-  display: none !important;
-}
-
-/* Tiny donation block at the very end */
-#tiny-donation{
-  margin:3.5rem auto 0;
-  padding-top:1.5rem;
-  border-top:1px dashed rgba(255,243,228,.12);
-  max-width:26rem;
-  font-size:.62rem;
-  line-height:1.55;
-  color:rgba(255,243,228,.55);
-  letter-spacing:.03em;
-}
-#tiny-donation .don-title{
-  font-size:.55rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--gold);
-  opacity:.75;
-  margin-bottom:.25rem;
-}
-#tiny-donation .upi-row{
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  margin:.2rem 0 .45rem;
+body{
+  margin:0;
+  background:var(--sky);
   color:var(--ink);
-  opacity:.8;
-  font-weight:700;
-  font-size:.65rem;
-}
-#copy-upi{
-  font-size:.52rem;
-  padding:.12rem .45rem;
-  border:1px solid rgba(255,200,102,.45);
-  color:var(--gold);
-  border-radius:1rem;
-  background:none;
-}
-#tiny-donation p{
-  font-size:.6rem;
-  margin:.2rem auto;
-  max-width:24rem;
+  font:1.04rem/1.65 Karla,sans-serif;
+  text-align:center;
+  overflow-x:hidden;
 }
 
+/* Layered Night Sky: Aurora + Stars + Shooting Stars + Crescent Moon */
+#aurora{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 65% 45% at 18% 20%, rgba(255,143,171,.17), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 82% 28%, rgba(143,211,255,.15), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 85%, rgba(255,200,102,.11), transparent 70%);
+  animation:auroraDrift 14s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:scale(1) translateY(0);opacity:.85}
+  100%{transform:scale(1.08) translateY(-16px);opacity:1}
+}
+
+#stars{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 18%, #fff3e4, transparent),
+    radial-gradient(1.2px 1.2px at 18% 62%, #ffc866, transparent),
+    radial-gradient(2px 2px at 27% 32%, #fff3e4, transparent),
+    radial-gradient(1px 1px at 38% 78%, #ff8fab, transparent),
+    radial-gradient(1.5px 1.5px at 49% 14%, #fff3e4, transparent),
+    radial-gradient(1.2px 1.2px at 61% 46%, #8fd3ff, transparent),
+    radial-gradient(1.8px 1.8px at 72% 22%, #ffc866, transparent),
+    radial-gradient(1px 1px at 83% 68%, #fff3e4, transparent),
+    radial-gradient(1.6px 1.6px at 91% 16%, #fff3e4, transparent),
+    radial-gradient(1.2px 1.2px at 14% 88%, #8fd3ff, transparent),
+    radial-gradient(1.4px 1.4px at 56% 84%, #ffc866, transparent),
+    radial-gradient(1.2px 1.2px at 76% 90%, #ff8fab, transparent);
+  animation:twinkle 4.5s ease-in-out infinite alternate;
+  opacity:.85;
+}
+@keyframes twinkle{0%{opacity:.42}100%{opacity:.98}}
+
+.shoot{
+  position:fixed;top:-10px;width:95px;height:1.5px;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,rgba(255,200,102,0),rgba(255,243,228,.95));
+  transform:rotate(32deg);opacity:0;
+  animation:shooting 8s linear infinite;
+}
+.shoot.s2{animation-delay:4.2s;top:16%}
+@keyframes shooting{
+  0%{left:-18%;opacity:0}
+  5%{opacity:.95}
+  18%{left:112%;top:58%;opacity:0}
+  100%{left:112%;opacity:0}
+}
+
+.moon{
+  position:fixed;top:1.25rem;left:1.25rem;width:44px;height:44px;border-radius:50%;
+  box-shadow:inset -12px -4px 0 0 var(--gold), 0 0 24px rgba(255,200,102,.35);
+  pointer-events:none;z-index:1;opacity:.85;
+}
+
+/* Fireworks Canvas, Lanterns & Stardust Trail */
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#lantern-sky{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.lantern{
+  position:absolute;bottom:-70px;width:30px;height:42px;border-radius:12px 12px 5px 5px;
+  background:radial-gradient(circle at 50% 65%,#fff8eb,#ffc866 55%,#ff8fab);
+  box-shadow:0 0 22px rgba(255,200,102,.85);
+  display:grid;place-items:center;font-size:.6rem;color:var(--deep);
+  animation:floatUp 11.5s linear forwards;
+}
+.lantern span{
+  position:absolute;top:48px;white-space:nowrap;font:700 .72rem Karla,sans-serif;
+  color:var(--gold);text-shadow:0 1px 8px #000;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}
+  10%{opacity:.96}
+  50%{transform:translateY(-56vh) translateX(20px) scale(1)}
+  100%{transform:translateY(-118vh) translateX(-16px) scale(.75);opacity:0}
+}
+.sparkle-dot{
+  position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9;
+  background:var(--gold);box-shadow:0 0 10px var(--gold);
+  animation:sparkFade .7s ease-out forwards;
+}
+@keyframes sparkFade{
+  0%{transform:translate(-50%,-50%) scale(1);opacity:.9}
+  100%{transform:translate(-50%,-90%) scale(0);opacity:0}
+}
+
+/* Neutral Music Button — always visible & independent of lock */
+#musicbtn{
+  position:fixed;top:1rem;right:1rem;z-index:30;
+  background:rgba(18,20,58,.84);backdrop-filter:blur(8px);
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:.86rem;padding:.52rem 1.05rem;border-radius:2rem;cursor:pointer;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+#musicbtn.playing{box-shadow:0 0 18px rgba(255,200,102,.5)}
+
+/* Typography & Shared Components */
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(2.6rem,10.5vw,5.8rem);text-shadow:0 4px 32px rgba(255,200,102,.32)}
+h2{font-size:clamp(1.65rem,5vw,2.15rem);margin-bottom:.85rem}
+p{margin:0 auto;max-width:35rem}
+.tagline{font:300 italic clamp(1.15rem,4vw,1.52rem)/1.45 Fraunces,serif;color:var(--gold);margin:.2rem auto}
+.sub-quote{font:300 .98rem/1.6 Karla,sans-serif;color:rgba(255,243,228,.82)}
+.mini-hearts{color:var(--rose);letter-spacing:.55rem;font-size:1.05rem}
+.divider{width:4.8rem;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.1rem auto 1.45rem}
+
+button{
+  font:700 .96rem Karla,sans-serif;color:var(--ink);background:none;
+  border:1px solid var(--rose);border-radius:2rem;padding:.68rem 1.3rem;
+  cursor:pointer;transition:transform .16s ease,background .2s ease,box-shadow .2s ease;
+}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Header & Countdown */
+header{
+  position:relative;z-index:1;min-height:100vh;
+  display:grid;place-content:center;gap:1.15rem;padding:4rem 1.2rem 3rem;
+  background:radial-gradient(circle at 50% 28%,rgba(255,200,102,.12),transparent 55%),linear-gradient(var(--sky) 42%,var(--low));
+  cursor:pointer;
+}
+#count{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;margin:.55rem auto}
+.tbox{
+  min-width:4.6rem;padding:.75rem .7rem;border-radius:1.05rem;
+  background:rgba(10,12,36,.58);border:1px solid rgba(255,200,102,.34);
+  backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.tbox b{display:block;font:300 clamp(1.75rem,6vw,2.7rem)/1 Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.tbox small{display:block;margin-top:.32rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,243,228,.7)}
+.hny-banner{
+  font:600 clamp(2.1rem,8vw,3.9rem)/1.12 Fraunces,serif;color:var(--gold);
+  text-shadow:0 0 28px rgba(255,200,102,.55);
+  animation:popIn .8s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+#wait-hint{font-size:.82rem;color:rgba(255,243,228,.64);letter-spacing:.07em;margin-top:.3rem}
+#go{background:var(--rose);color:var(--deep);justify-self:center;box-shadow:0 0 24px rgba(255,143,171,.45)}
+
+/* Sections & Glass Cards */
+section{position:relative;z-index:1;padding:3.8rem 1.2rem;background:rgba(59,42,99,.82)}
+.alt-sec{background:rgba(18,20,58,.92)}
+.glass-card{
+  max-width:40rem;margin:0 auto;padding:2.1rem 1.4rem;border-radius:1.6rem;
+  background:rgba(15,17,48,.54);border:1px solid rgba(255,200,102,.24);
+  backdrop-filter:blur(8px);box-shadow:0 14px 38px rgba(0,0,0,.28);
+}
+
+/* Wax-Sealed Apology Letter */
+.envelope-box{position:relative;overflow:hidden}
+.wax-seal{
+  display:inline-grid;place-items:center;width:4.5rem;height:4.5rem;margin:.6rem auto 1rem;
+  border-radius:50%;border:2px solid rgba(255,243,228,.45);
+  background:radial-gradient(circle at 35% 30%,#ff9eb5,#c93b63 70%,#8a1d3d);
+  color:var(--ink);font:600 1.45rem Fraunces,serif;cursor:pointer;
+  box-shadow:0 8px 24px rgba(201,59,99,.52);
+  transition:transform .25s ease;
+}
+.wax-seal:hover{transform:scale(1.08) rotate(-4deg)}
+.seal-hint{font-size:.82rem;color:var(--gold);margin-bottom:.6rem;opacity:.9}
+.letter-body{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s ease,opacity .75s ease}
+.envelope-box.open .letter-body{max-height:950px;opacity:1}
+.envelope-box.open .wax-seal,.envelope-box.open .seal-hint{display:none}
+.letter-body p{margin-bottom:1.05rem;font:300 1.18rem/1.75 Fraunces,serif}
+
+/* Live Together Ticker + Story Timeline */
+.tick-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;
+  max-width:26rem;margin:1.2rem auto 1.8rem;
+}
+.tick-cell{
+  padding:.65rem .35rem;border-radius:.9rem;
+  background:rgba(255,200,102,.08);border:1px solid rgba(255,200,102,.28);
+}
+.tick-cell b{display:block;font:600 clamp(1.15rem,4vw,1.65rem)/1.1 Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.tick-cell small{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,243,228,.7)}
+
+.timeline{
+  position:relative;max-width:34rem;margin:1.4rem auto 0;text-align:left;
+  padding-left:1.8rem;border-left:2px dashed rgba(255,200,102,.35);
+}
+.tl-item{position:relative;margin-bottom:1.35rem}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-2.25rem;top:.25rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl-year{font:700 .78rem Karla,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.tl-text{font:300 1.05rem/1.55 Fraunces,serif;margin:.18rem 0 0}
+
+/* Arch Photo Gallery */
+#photos-wrap{position:relative;z-index:1;padding:3.2rem 1.2rem;background:rgba(10,12,36,.68)}
+#photos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:1.4rem}
+#photos:empty{display:none}
+.photo-card{
+  width:min(100%,18.2rem);background:rgba(23,26,69,.65);
+  border:1px solid rgba(255,200,102,.35);border-radius:9.5rem 9.5rem 1rem 1rem;
+  padding:.55rem .55rem .9rem;box-shadow:0 14px 32px rgba(0,0,0,.42);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.photo-card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 40px rgba(255,200,102,.2)}
+.photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;cursor:zoom-in;border-radius:9rem 9rem .5rem .5rem}
+.photo-cap{font:300 italic .9rem Fraunces,serif;color:var(--gold);margin-top:.65rem}
+
+/* Scratch Card for Date Invite */
+.scratch-wrap{
+  position:relative;width:min(100%,22rem);height:8.4rem;margin:1.3rem auto .6rem;
+  border-radius:1.2rem;overflow:hidden;border:1.5px solid var(--gold);
+  box-shadow:0 10px 28px rgba(0,0,0,.35);user-select:none;touch-action:none;
+}
+.scratch-under{
+  position:absolute;inset:0;display:grid;place-content:center;padding:.8rem;
+  background:radial-gradient(circle at 50% 40%,rgba(255,200,102,.22),rgba(18,20,58,.96));
+}
+.scratch-under strong{font:600 1.25rem Fraunces,serif;color:var(--gold)}
+.scratch-under span{font-size:.88rem;color:var(--ink);margin-top:.25rem}
+#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#scratch-canvas.done{opacity:0;pointer-events:none;transition:opacity .5s ease}
+#rsvp-btn{background:var(--gold);color:var(--deep);border-color:var(--gold);margin-top:1.1rem;box-shadow:0 0 18px rgba(255,200,102,.35)}
+#rsvp-btn.confirmed{background:rgba(255,200,102,.15);color:var(--gold);border-color:var(--gold);box-shadow:none}
+
+/* Spin-the-Date Wheel */
+.wheel-stage{position:relative;width:min(76vw,17.5rem);height:min(76vw,17.5rem);margin:1.5rem auto 1.2rem}
+.wheel-pointer{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:3;
+  width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;
+  border-top:20px solid var(--gold);filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));
+}
+.wheel-disc{
+  width:100%;height:100%;border-radius:50%;border:4px solid var(--gold);
+  box-shadow:0 0 28px rgba(255,200,102,.28);
+  transition:transform 4s cubic-bezier(.15,.85,.18,1);
+  background:conic-gradient(
+    #282464 0deg 60deg,
+    #4c2d6e 60deg 120deg,
+    #233368 120deg 180deg,
+    #5a2f66 180deg 240deg,
+    #2b265c 240deg 300deg,
+    #462c63 300deg 360deg
+  );
+  position:relative;overflow:hidden;
+}
+.wheel-label{
+  position:absolute;top:50%;left:50%;width:48%;transform-origin:0% 50%;
+  text-align:right;padding-right:14px;font:700 .72rem Karla,sans-serif;
+  color:var(--ink);pointer-events:none;text-shadow:0 1px 4px #000;
+}
+.wheel-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:3rem;height:3rem;border-radius:50%;background:var(--gold);color:var(--deep);
+  display:grid;place-items:center;font-size:1.15rem;z-index:2;
+  box-shadow:0 0 14px rgba(0,0,0,.45);
+}
+#spin-btn{background:linear-gradient(135deg,var(--gold),var(--rose));color:var(--deep);border:none;box-shadow:0 6px 20px rgba(255,200,102,.32)}
+#wheel-result{min-height:2.4rem;margin-top:1rem;font:300 italic 1.25rem Fraunces,serif;color:var(--gold)}
+
+/* Redeemable Love Coupons */
+.coupon-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
+  gap:1rem;max-width:38rem;margin:1.4rem auto 0;
+}
+.coupon{
+  position:relative;padding:1.25rem 1rem;border-radius:1rem;text-align:left;
+  background:linear-gradient(145deg,rgba(255,200,102,.13),rgba(255,143,171,.09));
+  border:1.5px dashed rgba(255,200,102,.55);cursor:pointer;overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.coupon:hover{transform:translateY(-3px);border-color:var(--gold)}
+.coupon-tag{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.coupon h3{font-size:1.15rem;color:var(--gold);margin:.3rem 0}
+.coupon p{font-size:.86rem;color:rgba(255,243,228,.82);margin:0}
+.coupon-stamp{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg) scale(1.6);
+  border:2px solid var(--rose);color:var(--rose);background:rgba(10,12,36,.88);
+  padding:.25rem .7rem;border-radius:.4rem;font:700 .78rem Karla,sans-serif;
+  letter-spacing:.16em;opacity:0;pointer-events:none;transition:all .3s ease;
+}
+.coupon.claimed{opacity:.78;border-color:var(--rose)}
+.coupon.claimed .coupon-stamp{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+
+/* 2027 Couple Bucket List */
+.bucket-bar{
+  width:100%;max-width:30rem;height:8px;margin:.8rem auto 1.2rem;
+  border-radius:1rem;background:rgba(255,243,228,.12);overflow:hidden;
+}
+.bucket-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .35s ease}
+.bucket-list{display:grid;gap:.6rem;max-width:32rem;margin:0 auto;text-align:left}
+.bucket-item{
+  display:flex;align-items:center;gap:.8rem;padding:.78rem 1rem;border-radius:.95rem;
+  background:rgba(10,12,36,.48);border:1px solid rgba(255,200,102,.22);
+  cursor:pointer;transition:background .2s ease,border-color .2s ease;
+}
+.bucket-item:hover{border-color:var(--gold)}
+.bucket-check{
+  width:1.35rem;height:1.35rem;border-radius:.4rem;flex:0 0 auto;
+  border:1.5px solid var(--gold);display:grid;place-items:center;
+  font-size:.82rem;color:var(--deep);transition:background .2s ease;
+}
+.bucket-item.checked{background:rgba(255,200,102,.11);border-color:var(--gold)}
+.bucket-item.checked .bucket-check{background:var(--gold)}
+.bucket-item.checked span{text-decoration:line-through;opacity:.72}
+#bucket-status{font-size:.82rem;color:var(--gold);margin-top:.85rem}
+
+/* Interactive Buttons & Note Boxes */
+#months,#openwhen-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;max-width:36rem;margin:0 auto 1.4rem}
+#months button[aria-pressed=true],#openwhen-btns button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.note-box{
+  font:300 1.32rem/1.5 Fraunces,serif;min-height:5rem;padding:1.25rem;
+  border:1px solid rgba(255,200,102,.28);border-radius:1.2rem;
+  background:rgba(10,12,36,.48);max-width:34rem;margin:0 auto;
+  display:grid;place-items:center;
+}
+#promise-progress{font-size:.82rem;color:var(--gold);margin-top:.85rem;opacity:.88}
+
+/* Love Jar */
+.jar-icon{font-size:2.6rem;display:inline-block;margin-bottom:.5rem;filter:drop-shadow(0 0 12px rgba(255,200,102,.45))}
+.jar-icon.shake{animation:jarShake .45s ease}
+@keyframes jarShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.08)}50%{transform:rotate(12deg) scale(1.08)}75%{transform:rotate(-8deg)}}
+#jar-btn{background:linear-gradient(135deg,var(--gold),var(--rose));color:var(--deep);border:none;margin-bottom:1.2rem;box-shadow:0 6px 20px rgba(255,200,102,.32)}
+#jar-count{font-size:.8rem;color:rgba(255,243,228,.65);margin-top:.75rem}
+
+/* Hold-for-Midnight-Hug */
+#hug-btn{position:relative;overflow:hidden;border-color:var(--gold);color:var(--gold);padding:.85rem 1.8rem;margin-top:.8rem;user-select:none}
+#hug-fill{position:absolute;inset:0;width:0%;background:linear-gradient(90deg,rgba(255,143,171,.38),rgba(255,200,102,.48));pointer-events:none;transition:width .06s linear}
+#hug-btn span{position:relative;z-index:1}
+#hug-msg{min-height:1.6rem;margin-top:.85rem;font:300 italic 1.1rem Fraunces,serif;color:var(--rose)}
+
+/* Sky Lantern Wish Form */
+.wish-form{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:32rem;margin:1.2rem auto 0}
+.wish-form input{flex:1 1 14rem;padding:.72rem 1.05rem;border-radius:2rem;border:1px solid rgba(255,200,102,.42);background:rgba(10,12,36,.65);color:var(--ink);font:400 .98rem Karla,sans-serif;outline:none}
+.wish-form input:focus{border-color:var(--gold)}
+.wish-form button{background:var(--rose);color:var(--deep);border-color:var(--rose)}
+#wish-status{font-size:.85rem;color:var(--gold);min-height:1.4rem;margin-top:.7rem}
+
+/* Midnight Toast */
+.toast-glasses{font-size:2.6rem;display:inline-flex;gap:.5rem;margin:.4rem auto .9rem}
+.toast-glasses span{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.toast-glasses.clink .glass-l{transform:translateX(8px) rotate(18deg) scale(1.12)}
+.toast-glasses.clink .glass-r{transform:translateX(-8px) rotate(-18deg) scale(1.12)}
+#toast-btn{background:var(--gold);color:var(--deep);border-color:var(--gold);box-shadow:0 0 20px rgba(255,200,102,.35)}
+#toast-msg{min-height:1.6rem;margin-top:.8rem;font:300 italic 1.1rem Fraunces,serif;color:var(--gold)}
+
+/* Scroll Reveal */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.fade-up.in{opacity:1;transform:none}
+
+/* Footer */
+footer{position:relative;z-index:1;padding:3.4rem 1.2rem 1.6rem;background:var(--deep)}
+
+/* Midnight Lock: hides everything except countdown, sky & neutral music button */
+body.locked #reveal-content,
+body.locked #go{display:none !important}
+body:not(.locked) #wait-hint{display:none}
+
+/* Ultra-Tiny DONATION block at the very end */
+#tiny-donation{
+  margin:3.8rem auto 0;padding-top:1.3rem;
+  border-top:1px dashed rgba(255,243,228,.12);
+  max-width:26rem;font-size:.56rem;line-height:1.55;
+  color:rgba(255,243,228,.5);letter-spacing:.03em;
+}
+#tiny-donation .don-title{font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);opacity:.72;margin-bottom:.2rem}
+#tiny-donation .upi-row{display:inline-flex;align-items:center;gap:.35rem;margin:.18rem 0 .4rem;color:var(--ink);opacity:.78;font-weight:700;font-size:.6rem}
+#copy-upi{font-size:.48rem;padding:.1rem .4rem;border:1px solid rgba(255,200,102,.4);color:var(--gold);border-radius:1rem;background:none}
+#tiny-donation p{font-size:.54rem;margin:.18rem auto;max-width:24rem}
+
+/* Dialogs */
 dialog{width:min(92vw,26rem);padding:2rem 1.2rem;border:1px solid var(--gold);border-radius:1.5rem;background:var(--sky);color:var(--ink);text-align:center}
-dialog::backdrop{background:#0b0d2bcc}
-dialog b{display:block;font:600 3.5rem Fraunces,serif;color:var(--gold)}
+dialog::backdrop{background:#090b24de}
+dialog b{display:block;font:600 3.4rem Fraunces,serif;color:var(--gold)}
 dialog button{margin-top:1.2rem}
+#lightbox{width:min(92vw,30rem);padding:1rem;background:var(--deep)}
+#lightbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:1rem;display:block}
 </style>
 </head>
 <body class="locked">
 
+<div id="aurora" aria-hidden="true"></div>
 <div id="stars" aria-hidden="true"></div>
+<div class="shoot" aria-hidden="true"></div>
+<div class="shoot s2" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div id="lantern-sky" aria-hidden="true"></div>
+
+<!-- Neutral Song: countdown me bhi bajega & 00:00:00 ke baad bhi loop me chalta rahega -->
 <audio id="bg-song" src="song.mpeg" loop preload="auto"></audio>
 <button id="musicbtn" aria-pressed="false">♪ Play song</button>
 
 <canvas id="fx" aria-hidden="true"></canvas>
+
 <header id="top">
   <div class="mini-hearts">✦ ♥ ✦</div>
   <h1 id="names"></h1>
   <p class="tagline">“You are my Dec 31st, and I’m your Jan 1st.”</p>
   <p id="line">Every ending leads me back to you, and every new beginning starts with us.</p>
-  <div id="count" role="timer"></div>
-  <button id="go">Light up the sky</button>
+  <div id="count" role="timer" aria-live="polite"></div>
+  <p id="wait-hint">✦ Something special unlocks at midnight — stay right here ✦</p>
+  <button id="go" type="button">Light up the sky ✨</button>
 </header>
 
 <div id="reveal-content">
+
+  <!-- 1. Wax-Sealed Apology Letter -->
   <section class="letter">
-    <h2>I’m sorry</h2>
-    <div class="divider"></div>
-    <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
-    <p>I am truly sorry. Please forgive me, in your own time.</p>
-    <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
-    <p class="tagline" style="margin-top:1rem">If I could restart the clock a thousand times, I’d still choose you every single midnight.</p>
-  </section>
-
-  <div id="photos"></div>
-
-  <section class="alt-sec">
-    <h2>Open when…</h2>
-    <p class="sub-quote" style="margin-bottom:1.2rem">A little pocket of comfort whenever you need me.</p>
-    <div id="openwhen-btns"></div>
-    <p id="openwhen-note" aria-live="polite">Tap a card to read a note.</p>
-  </section>
-
-  <section>
-    <h2>Will you go on a date with me?</h2>
-    <div class="divider"></div>
-    <p>Second week of January. The day is a surprise, so keep a little room for me.</p>
-    <p style="margin-top:.8rem">And on your special day, don’t forget to wear the jhumka I gifted you.</p>
-    <p class="tagline" style="margin-top:1rem">Just you, me, a new year, and no rush at all.</p>
-  </section>
-
-  <section class="alt-sec">
-    <h2>Twelve little promises</h2>
-    <div id="months"></div>
-    <p id="promise" aria-live="polite">Pick a month to open its promise.</p>
-  </section>
-
-  <footer>
-    <h2>To us, in 2027</h2>
-    <div class="divider"></div>
-    <p id="note"></p>
-    <p style="margin-top:1.2rem"><button id="usbtn" hidden>See our days together</button></p>
-
-    <!-- Very tiny donation note at the very end -->
-    <div id="tiny-donation">
-      <div class="don-title">DONATION</div>
-      <div class="upi-row">
-        <span>UPI: <span id="upi-num">8100256199</span></span>
-        <button id="copy-upi" type="button">copy</button>
+    <div id="letter-box" class="glass-card envelope-box fade-up">
+      <h2>I’m sorry</h2>
+      <div class="divider"></div>
+      <p class="seal-hint">Tap the wax seal to open my letter</p>
+      <button id="seal-btn" class="wax-seal" type="button" aria-label="Open letter">♥</button>
+      <div class="letter-body">
+        <p>There were days when I hurt you. Days when you needed softness and I gave you silence, anger or carelessness. I can’t take those days back, and I won’t pretend they didn’t matter.</p>
+        <p>I am truly sorry. Please forgive me, in your own time.</p>
+        <p>From now on, I want life with me to feel different: more listening, more patience, lots and lots of love, and so much to be excited about. I’ll show you in what I do, one day at a time.</p>
+        <p class="tagline" style="margin-top:1.1rem">If I could restart the clock a thousand times, I’d still choose you every single midnight.</p>
       </div>
-      <p>“ajj mera bhala kar do mai aage jake or 3 logon ka bhala karunga”</p>
-      <p style="margin-top:.35rem;color:rgba(255,243,228,.7)">“jokes apart Happy New Year both, iss saal and ane wale saalon thoda kaam badmashi and ek dusre par jyada focus karo aage badho”</p>
+    </div>
+  </section>
+
+  <!-- 2. Live Together Ticker + Story Timeline -->
+  <section class="alt-sec">
+    <div class="glass-card fade-up">
+      <h2>Our little story</h2>
+      <div class="divider"></div>
+      <p class="sub-quote">Still counting every second since 22 September 2023</p>
+      <div class="tick-grid" aria-live="off">
+        <div class="tick-cell"><b id="tick-d">0</b><small>Days</small></div>
+        <div class="tick-cell"><b id="tick-h">00</b><small>Hours</small></div>
+        <div class="tick-cell"><b id="tick-m">00</b><small>Mins</small></div>
+        <div class="tick-cell"><b id="tick-s">00</b><small>Secs</small></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">22 September 2023</div>
+          <p class="tl-text">The day “you” and “me” quietly became “us.”</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Every ordinary day since</div>
+          <p class="tl-text">Chai breaks, long walks, silly fights, and still coming back to each other every time.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">31 December 2026</div>
+          <p class="tl-text">Leaving behind every heavy moment—keeping only the love, the lessons, and your hand in mine.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1 January 2027 ✨</div>
+          <p class="tl-text">A softer, brighter chapter. More patience, more laughter, and a whole new year that belongs to us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Arch Photo Gallery -->
+  <div id="photos-wrap">
+    <div class="fade-up">
+      <h2>Frames we keep</h2>
+      <p class="sub-quote">Tap any photo to see it up close.</p>
+      <div id="photos"></div>
+    </div>
+  </div>
+
+  <!-- 4. Open When Cards -->
+  <section>
+    <div class="fade-up">
+      <h2>Open when…</h2>
+      <p class="sub-quote" style="margin-bottom:1.25rem">A little pocket of comfort whenever you need me.</p>
+      <div id="openwhen-btns"></div>
+      <p id="openwhen-note" class="note-box" aria-live="polite">Tap a card to read a note.</p>
+    </div>
+  </section>
+
+  <!-- 5. Little Reasons Love Jar -->
+  <section class="alt-sec">
+    <div class="fade-up">
+      <div id="jar-icon" class="jar-icon" aria-hidden="true">🫙</div>
+      <h2>Little reasons I adore you</h2>
+      <p class="sub-quote" style="margin-bottom:1.2rem">Tap the jar whenever you forget how much you mean to me.</p>
+      <button id="jar-btn" type="button">✨ Pick a note from the jar</button>
+      <p id="jar-note" class="note-box" aria-live="polite">Your first reason is waiting inside…</p>
+      <p id="jar-count"></p>
+    </div>
+  </section>
+
+  <!-- 6. Scratch-to-Reveal Date Invite -->
+  <section>
+    <div class="glass-card fade-up">
+      <h2>Will you go on a date with me?</h2>
+      <div class="divider"></div>
+      <p class="sub-quote">Scratch the golden card below to reveal when ✨</p>
+      <div class="scratch-wrap">
+        <div class="scratch-under">
+          <strong>Second week of January ♥</strong>
+          <span>The day is a surprise, so keep a little room for me.</span>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <p style="margin-top:1rem">And on your special day, don’t forget to wear the jhumka I gifted you.</p>
+      <p class="tagline" style="margin-top:.9rem">Just you, me, a new year, and no rush at all.</p>
+      <button id="rsvp-btn" type="button">Yes, it’s a date! ♥</button>
+    </div>
+  </section>
+
+  <!-- 7. Spin-the-Date Wheel -->
+  <section class="alt-sec">
+    <div class="glass-card fade-up">
+      <h2>Spin for our next date idea</h2>
+      <div class="divider"></div>
+      <p class="sub-quote">Can’t decide what to do next? Let 2027 pick for us.</p>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div id="wheel-disc" class="wheel-disc"></div>
+        <div class="wheel-center" aria-hidden="true">♥</div>
+      </div>
+      <button id="spin-btn" type="button">Spin the wheel ✨</button>
+      <p id="wheel-result" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 8. Redeemable Love Coupons -->
+  <section>
+    <div class="fade-up">
+      <h2>Your 2027 love coupons</h2>
+      <div class="divider"></div>
+      <p class="sub-quote">Tap any coupon to claim it whenever you want—no expiry date.</p>
+      <div id="coupon-grid" class="coupon-grid"></div>
+    </div>
+  </section>
+
+  <!-- 9. Twelve Little Promises -->
+  <section class="alt-sec">
+    <div class="fade-up">
+      <h2>Twelve little promises</h2>
+      <div class="divider"></div>
+      <div id="months"></div>
+      <p id="promise" class="note-box" aria-live="polite">Pick a month to open its promise.</p>
+      <p id="promise-progress">0 / 12 promises opened</p>
+    </div>
+  </section>
+
+  <!-- 10. 2027 Couple Bucket List -->
+  <section>
+    <div class="glass-card fade-up">
+      <h2>Our 2027 bucket list</h2>
+      <div class="divider"></div>
+      <p class="sub-quote">Tap the ones we want to tick off together this year.</p>
+      <div class="bucket-bar"><div id="bucket-fill" class="bucket-bar-fill"></div></div>
+      <div id="bucket-list" class="bucket-list"></div>
+      <p id="bucket-status"></p>
+    </div>
+  </section>
+
+  <!-- 11. Hold for a Midnight Hug -->
+  <section class="alt-sec">
+    <div class="glass-card fade-up">
+      <h2>Need a hug right now?</h2>
+      <p class="sub-quote">Press and hold the button until it fills up.</p>
+      <button id="hug-btn" type="button">
+        <div id="hug-fill"></div>
+        <span>Hold for a midnight hug ♥</span>
+      </button>
+      <p id="hug-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 12. Sky Lantern Wish Maker -->
+  <section>
+    <div class="glass-card fade-up">
+      <h2>Make a 2027 wish</h2>
+      <p class="sub-quote">Write a small wish for us this year and release a golden lantern into the night sky.</p>
+      <form id="wish-form" class="wish-form">
+        <input id="wish-input" type="text" maxlength="60" placeholder="Type your 2027 wish…" autocomplete="off">
+        <button type="submit">Release 🏮</button>
+      </form>
+      <p id="wish-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 13. Midnight Toast -->
+  <section class="alt-sec">
+    <div class="glass-card fade-up">
+      <div id="toast-glasses" class="toast-glasses" aria-hidden="true">
+        <span class="glass-l">🥂</span>
+        <span class="glass-r">🥂</span>
+      </div>
+      <h2>A midnight toast to us</h2>
+      <p class="sub-quote">Tap below to clink glasses and welcome 2027 together.</p>
+      <p style="margin-top:1rem"><button id="toast-btn" type="button">Cheers to 2027! ✨</button></p>
+      <p id="toast-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 14. Footer + Ultra-Tiny DONATION -->
+  <footer>
+    <div class="fade-up">
+      <h2>To us, in 2027</h2>
+      <div class="divider"></div>
+      <p id="note"></p>
+      <p style="margin-top:1.35rem"><button id="usbtn" hidden>See our days together</button></p>
+
+      <!-- Ultra-tiny DONATION block at the very end -->
+      <div id="tiny-donation">
+        <div class="don-title">DONATION</div>
+        <div class="upi-row">
+          <span>UPI: <span id="upi-num">8100256199</span></span>
+          <button id="copy-upi" type="button">copy</button>
+        </div>
+        <p>“ajj mera bhala kar do mai aage jake or 3 logon ka bhala karunga”</p>
+        <p style="margin-top:.32rem;color:rgba(255,243,228,.66)">“jokes apart Happy New Year both, iss saal and ane wale saalon thoda kaam badmashi and ek dusre par jyada focus karo aage badho”</p>
+      </div>
     </div>
   </footer>
+
 </div>
 
+<!-- Dialogs -->
 <dialog id="us">
   <h2>Us, so far</h2>
   <b id="since"></b><p>days since 22 September 2023</p>
@@ -184,125 +653,800 @@ dialog button{margin-top:1.2rem}
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
+<dialog id="lightbox">
+  <img id="lb-img" src="" alt="Us">
+  <form method="dialog"><button>Close</button></form>
+</dialog>
 <script>
-// Change these for your couple
+// === PART 3 of 5: Content, Upgraded Fireworks (with Heart Bursts), Neutral Song, Letter, Live Ticker, Gallery & Open-When ===
+
 const COUPLE = "Uttam & Deebyasa";
 const NOTE = "Thank you for every ordinary day you made special. Here’s to more chai, more long walks, less overthinking, and more laughing at nothing.";
-const PROMISES = ["A slow breakfast together, phones away.","One handwritten letter each.","A day trip somewhere new.","Cook a dish neither of us has tried.","An evening walk every week of the month.","Dance in the first good rain.","A movie night with the other one choosing.","Say thank you for one small thing daily.","Take a photo worth framing.","Light diyas and make a wish together.","Revisit the place where we began.","Read these again and plan the next twelve."];
+
+const PROMISES = [
+  "A slow breakfast together, phones away.",
+  "One handwritten letter each.",
+  "A day trip somewhere new.",
+  "Cook a dish neither of us has tried.",
+  "An evening walk every week of the month.",
+  "Dance in the first good rain.",
+  "A movie night with the other one choosing.",
+  "Say thank you for one small thing daily.",
+  "Take a photo worth framing.",
+  "Light diyas and make a wish together.",
+  "Revisit the place where we began.",
+  "Read these again and plan the next twelve."
+];
+
 const OPEN_WHEN = [
   {label:"You miss me", note:"Close your eyes for five seconds. I’m probably thinking about your smile right now too. Text me “chai?” whenever."},
   {label:"You’re upset", note:"Take a deep breath. I’m always on your team—never against you. Let’s talk it out softly, not silently."},
-  {label:"You can’t sleep", note:"Count all the little things we haven’t done yet: late-night walks, rainy drives, and every New Year waiting for us."}
+  {label:"You can’t sleep", note:"Count all the little things we haven’t done yet: late-night walks, rainy drives, and every New Year waiting for us."},
+  {label:"You need a smile", note:"Reminder: you look ridiculously cute when you’re pretending to stay mad at me for more than two minutes."},
+  {label:"It’s raining", note:"Save a dance for me in the rain, and let’s pretend the rest of the world is on pause."}
 ];
 
-names.textContent = COUPLE; note.textContent = NOTE;
-"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").forEach((m,i)=>{
-  const b=document.createElement("button"); b.textContent=m; b.setAttribute("aria-pressed","false");
-  b.onclick=()=>{[...months.children].forEach(c=>c.setAttribute("aria-pressed",c===b)); promise.textContent=PROMISES[i]; burst(innerWidth/2,innerHeight*.3)};
-  months.append(b);
-});
+const REASONS = [
+  "The way your laugh instantly fixes my worst days.",
+  "How ordinary evenings feel like festivals when you’re around.",
+  "Your patience and the quiet warmth you carry everywhere.",
+  "The tiny details you remember without even realizing it.",
+  "How effortless it feels to be completely myself with you.",
+  "Your eyes lighting up over small, simple things.",
+  "The way you look in those jhumkas.",
+  "Every silly joke that only the two of us understand.",
+  "Because even silence feels comfortable next to you.",
+  "Because you’re my favorite person to end every year with—and start the next."
+];
 
-const owBtns = document.getElementById("openwhen-btns");
-const owNote = document.getElementById("openwhen-note");
-OPEN_WHEN.forEach((item)=>{
-  const b=document.createElement("button"); b.textContent=item.label; b.setAttribute("aria-pressed","false");
-  b.onclick=()=>{[...owBtns.children].forEach(c=>c.setAttribute("aria-pressed",c===b)); owNote.textContent=item.note; burst(innerWidth/2,innerHeight*.45)};
-  owBtns.append(b);
-});
+// Photos (exact filenames untouched + captions + tap to zoom)
+const PHOTOS = [
+  {src:"photo1.jpeg", cap:"My favorite view ♥"},
+  {src:"photo2.jpeg", cap:"Always better together"},
+  {src:"photo3.jpeg", cap:"Here’s to a hundred more"}
+];
 
-const cv=fx, g=cv.getContext("2d");
-let bits=[];
-let unlocked=false;
-function size(){cv.width=innerWidth; cv.height=innerHeight} size(); onresize=size;
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function burst(x,y){
-  if(calm || !unlocked) return;
-  const c=["#ffc866","#ff8fab","#fff3e4","#8fd3ff"][Math.random()*4|0];
-  for(let i=0;i<70;i++){const a=Math.random()*6.28,s=Math.random()*5+1; bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c})}
+const WHEEL_DATES = [
+  {short:"Chai & Walk", full:"Evening cutting chai + a long aimless walk with zero hurry ☕"},
+  {short:"Movie Night", full:"Cozy movie marathon where you hold the remote & pick all snacks 🎬"},
+  {short:"Street Food", full:"Momos, chaat, and dessert crawl—calories don’t count in 2027 🥟"},
+  {short:"Sunset Drive", full:"Golden-hour ride with our favorite playlist on full volume 🌅"},
+  {short:"Cook Together", full:"Try cooking a brand-new recipe together (even if it gets messy) 🍝"},
+  {short:"Photo Day", full:"Dress up nicely, wear those jhumkas, and click frames worth keeping 📸"}
+];
+
+const COUPONS = [
+  {id:"c1", tag:"Anytime Pass", title:"Instant Forgiveness Hug", desc:"Redeem for one tight, no-arguments hug whenever I act silly."},
+  {id:"c2", tag:"Foodie Pass", title:"Treat On Me", desc:"Your choice of momos, ice cream, coffee, or dinner—no budget excuses."},
+  {id:"c3", tag:"Time Pass", title:"Phone-Free Evening", desc:"Full undivided attention, long talks, and zero notifications."},
+  {id:"c4", tag:"VIP Pass", title:"Your Choice, My Plan", desc:"Pick any movie, song, or place—I handle the rest."}
+];
+
+const BUCKET_ITEMS = [
+  "Watch a sunrise or sunset together in silence",
+  "Take a spontaneous day trip somewhere new",
+  "Cook a full meal together from scratch",
+  "Dance together in the first rain of 2027",
+  "Write each other a letter to open next New Year",
+  "Click a Polaroid-worthy photo in matching outfits"
+];
+
+const FORTUNES = [
+  "2027 brings you two quieter fights, louder laughs, and endless chai dates.",
+  "A surprise day in January will become one of your favorite memories of the year.",
+  "More patience, softer words, and a love that feels lighter every single month.",
+  "Every midnight you spend together adds a little extra luck to the year ahead.",
+  "This year holds a photo you’ll both still smile at ten years from now."
+];
+
+const QUIZ_QS = [
+  {q:"When did our story officially begin?", opts:["22 September 2023","1 January 2024","14 February 2023"], ans:0, reply:"22 Sept 2023 — best date on the calendar ♥"},
+  {q:"What must you wear on our January surprise date?", opts:["Sunglasses","The jhumka I gifted you","A winter scarf"], ans:1, reply:"Yes! Those jhumkas are mandatory ✨"},
+  {q:"You are my Dec 31st, and I’m your…", opts:["Best friend","Jan 1st","Chai partner"], ans:1, reply:"Every ending and every new beginning is ours ♥"}
+];
+
+// Core DOM references
+const namesEl = document.getElementById("names");
+const lineEl = document.getElementById("line");
+const countEl = document.getElementById("count");
+const noteEl = document.getElementById("note");
+const monthsEl = document.getElementById("months");
+const promiseEl = document.getElementById("promise");
+const photosEl = document.getElementById("photos");
+const usDialog = document.getElementById("us");
+const usBtn = document.getElementById("usbtn");
+
+namesEl.textContent = COUPLE;
+noteEl.textContent = NOTE;
+
+// 1. Upgraded Fireworks Canvas — strictly disabled until midnight unlock
+const cv = document.getElementById("fx");
+const g = cv.getContext("2d");
+let bits = [];
+let unlocked = false;
+let scratchDone = false;
+
+function sizeCanvas(){
+  cv.width = innerWidth;
+  cv.height = innerHeight;
 }
+sizeCanvas();
+window.addEventListener("resize", ()=>{
+  sizeCanvas();
+  if(unlocked && typeof initScratch === "function" && !scratchDone) initScratch();
+});
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function burst(x, y, count = 80){
+  if(calm || !unlocked) return;
+  const palette = ["#ffc866","#ff8fab","#fff3e4","#8fd3ff","#c8b6ff"];
+  const c = palette[Math.random() * palette.length | 0];
+  for(let i = 0; i < count; i++){
+    const a = Math.random() * Math.PI * 2;
+    const s = Math.random() * 5.6 + 1.1;
+    bits.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, life:1, c, sz:Math.random()*2 + 2});
+  }
+}
+
+// Special Heart-Shaped Firework Burst
+function heartBurst(x, y){
+  if(calm || !unlocked) return;
+  const colors = ["#ff8fab","#ffc866","#fff3e4"];
+  for(let i = 0; i < 64; i++){
+    const t = (i / 64) * Math.PI * 2;
+    const hx = 16 * Math.pow(Math.sin(t), 3);
+    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+    bits.push({
+      x, y,
+      vx: hx * 0.24 + (Math.random() - .5) * .35,
+      vy: hy * 0.24 + (Math.random() - .5) * .35,
+      life: 1.15,
+      c: colors[i % colors.length],
+      sz: 3.2
+    });
+  }
+}
+
 (function draw(){
-  g.clearRect(0,0,cv.width,cv.height);
-  bits=bits.filter(p=>p.life>0);
-  for(const p of bits){p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.98; p.life-=.014; g.globalAlpha=Math.max(p.life,0); g.fillStyle=p.c; g.fillRect(p.x,p.y,3,3)}
+  g.clearRect(0, 0, cv.width, cv.height);
+  if(bits.length){
+    bits = bits.filter(p => p.life > 0);
+    for(const p of bits){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.048;
+      p.vx *= 0.982;
+      p.life -= 0.013;
+      g.globalAlpha = Math.max(Math.min(p.life, 1), 0);
+      g.fillStyle = p.c;
+      g.fillRect(p.x, p.y, p.sz || 3, p.sz || 3);
+    }
+  }
   requestAnimationFrame(draw);
 })();
-function show(n=5){for(let i=0;i<n;i++) setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*300)}
 
-// Song play/pause logic
+function show(n = 5){
+  if(!unlocked) return;
+  for(let i = 0; i < n; i++){
+    setTimeout(()=>{
+      const rx = innerWidth * (0.15 + Math.random() * 0.7);
+      const ry = innerHeight * (0.15 + Math.random() * 0.45);
+      if(i % 4 === 2) heartBurst(rx, ry);
+      else burst(rx, ry);
+    }, i * 280);
+  }
+}
+
+// Golden Stardust Pointer Trail (only active after midnight reveal)
+let lastSpark = 0;
+document.addEventListener("pointermove", (e)=>{
+  if(!unlocked || calm) return;
+  const now = Date.now();
+  if(now - lastSpark < 55) return;
+  lastSpark = now;
+  const dot = document.createElement("div");
+  dot.className = "sparkle-dot";
+  dot.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+  dot.style.background = Math.random() > 0.5 ? "#ffc866" : "#ff8fab";
+  document.body.append(dot);
+  setTimeout(()=>dot.remove(), 700);
+}, {passive:true});
+
+// 2. Neutral Song Logic — works during countdown AND keeps looping smoothly after 00:00:00
 const song = document.getElementById("bg-song");
 const musicBtn = document.getElementById("musicbtn");
+let userPaused = false;
+
 function startSong(){
   song.play().then(()=>{
-    musicBtn.textContent="❚❚ Pause song";
+    userPaused = false;
+    musicBtn.textContent = "❚❚ Pause song";
     musicBtn.setAttribute("aria-pressed","true");
+    musicBtn.classList.add("playing");
   }).catch(()=>{});
 }
-musicBtn.onclick=()=>{
-  if(song.paused){ startSong(); }
-  else{
+
+musicBtn.onclick = (e)=>{
+  e.stopPropagation();
+  if(song.paused){
+    startSong();
+  }else{
+    userPaused = true;
     song.pause();
-    musicBtn.textContent="♪ Play song";
+    musicBtn.textContent = "♪ Play song";
     musicBtn.setAttribute("aria-pressed","false");
+    musicBtn.classList.remove("playing");
   }
 };
 
-document.getElementById("top").onclick=()=>{ if(!unlocked) return; show(3); if(song.paused) startSong(); };
+document.addEventListener("pointerdown", ()=>{
+  if(song.paused && !userPaused) startSong();
+}, {passive:true});
 
-// Copy UPI button
+document.getElementById("top").onclick = ()=>{
+  if(song.paused && !userPaused) startSong();
+  if(unlocked) show(3);
+};
+
+document.getElementById("go").onclick = (e)=>{
+  e.stopPropagation();
+  if(song.paused && !userPaused) startSong();
+  if(unlocked){
+    heartBurst(innerWidth/2, innerHeight*0.32);
+    show(7);
+  }
+};
+
+// 3. Wax-Sealed Apology Letter
+const letterBox = document.getElementById("letter-box");
+document.getElementById("seal-btn").onclick = ()=>{
+  letterBox.classList.add("open");
+  heartBurst(innerWidth/2, innerHeight*0.35);
+};
+
+// 4. Live "Together For" Ticker (since 22 Sept 2023)
+function updateTogetherTicker(){
+  const start = new Date(2023, 8, 22, 0, 0, 0).getTime();
+  const diff = Math.max(0, Date.now() - start);
+  const totalSec = Math.floor(diff / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("tick-d").textContent = d;
+  document.getElementById("tick-h").textContent = pad(h);
+  document.getElementById("tick-m").textContent = pad(m);
+  document.getElementById("tick-s").textContent = pad(s);
+}
+updateTogetherTicker();
+setInterval(updateTogetherTicker, 1000);
+
+// 5. Arch Photo Gallery + Lightbox
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+PHOTOS.forEach(item=>{
+  const card = document.createElement("div");
+  card.className = "photo-card";
+  const im = new Image();
+  im.src = item.src;
+  im.alt = "Us";
+  im.onclick = ()=>{
+    lbImg.src = item.src;
+    lb.showModal();
+  };
+  const cap = document.createElement("div");
+  cap.className = "photo-cap";
+  cap.textContent = item.cap;
+  card.append(im, cap);
+  photosEl.append(card);
+});
+
+// 6. Open When Cards
+const owBtns = document.getElementById("openwhen-btns");
+const owNote = document.getElementById("openwhen-note");
+OPEN_WHEN.forEach(item=>{
+  const b = document.createElement("button");
+  b.textContent = item.label;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = ()=>{
+    [...owBtns.children].forEach(c => c.setAttribute("aria-pressed", c === b));
+    owNote.textContent = item.note;
+    burst(innerWidth/2, innerHeight*0.42, 55);
+  };
+  owBtns.append(b);
+});
+// === PART 4 of 5: Love Jar, Scratch Card, Spin-the-Date Wheel, Love Coupons, 12 Promises & 2027 Bucket List ===
+
+// 7. Love Jar
+let jarIdx = 0;
+const jarBtn = document.getElementById("jar-btn");
+const jarNote = document.getElementById("jar-note");
+const jarCount = document.getElementById("jar-count");
+const jarIcon = document.getElementById("jar-icon");
+
+jarBtn.onclick = ()=>{
+  jarIcon.classList.remove("shake");
+  void jarIcon.offsetWidth;
+  jarIcon.classList.add("shake");
+  jarNote.textContent = "“" + REASONS[jarIdx] + "”";
+  jarIdx = (jarIdx + 1) % REASONS.length;
+  jarCount.textContent = "Note " + (jarIdx === 0 ? REASONS.length : jarIdx) + " of " + REASONS.length;
+  burst(innerWidth/2, innerHeight*0.45, 58);
+};
+
+// 8. Scratch-to-Reveal Date Invite
+const scCanvas = document.getElementById("scratch-canvas");
+const sctx = scCanvas.getContext("2d");
+let scratching = false;
+let scratchMoves = 0;
+
+function initScratch(){
+  const rect = scCanvas.parentElement.getBoundingClientRect();
+  if(!rect.width || !rect.height) return;
+  scCanvas.width = rect.width;
+  scCanvas.height = rect.height;
+  sctx.globalCompositeOperation = "source-over";
+  const grad = sctx.createLinearGradient(0, 0, rect.width, rect.height);
+  grad.addColorStop(0, "#f5be58");
+  grad.addColorStop(0.5, "#ffe099");
+  grad.addColorStop(1, "#e5989b");
+  sctx.fillStyle = grad;
+  sctx.fillRect(0, 0, rect.width, rect.height);
+  sctx.fillStyle = "#171a45";
+  sctx.font = "700 15px Karla, sans-serif";
+  sctx.textAlign = "center";
+  sctx.textBaseline = "middle";
+  sctx.fillText("✨ Scratch here to reveal ✨", rect.width/2, rect.height/2);
+}
+
+function scratchAt(e){
+  if(scratchDone) return;
+  const rect = scCanvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  sctx.globalCompositeOperation = "destination-out";
+  sctx.beginPath();
+  sctx.arc(x, y, 22, 0, Math.PI * 2);
+  sctx.fill();
+  scratchMoves++;
+  if(scratchMoves > 26){
+    scratchDone = true;
+    scCanvas.classList.add("done");
+    heartBurst(innerWidth/2, innerHeight*0.45);
+  }
+}
+
+scCanvas.addEventListener("pointerdown", (e)=>{
+  scratching = true;
+  scCanvas.setPointerCapture(e.pointerId);
+  scratchAt(e);
+});
+scCanvas.addEventListener("pointermove", (e)=>{ if(scratching) scratchAt(e); });
+scCanvas.addEventListener("pointerup", ()=>{ scratching = false; });
+scCanvas.addEventListener("pointercancel", ()=>{ scratching = false; });
+
+// Date RSVP Button
+const rsvpBtn = document.getElementById("rsvp-btn");
+rsvpBtn.onclick = ()=>{
+  if(!scratchDone){
+    scratchDone = true;
+    scCanvas.classList.add("done");
+  }
+  rsvpBtn.textContent = "Date locked in — don’t forget the jhumka! ✨";
+  rsvpBtn.classList.add("confirmed");
+  heartBurst(innerWidth/2, innerHeight*0.36);
+  show(8);
+};
+
+// 9. Spin-the-Date Wheel
+const wheelDisc = document.getElementById("wheel-disc");
+const spinBtn = document.getElementById("spin-btn");
+const wheelResult = document.getElementById("wheel-result");
+let wheelAngle = 0;
+let wheelSpinning = false;
+
+WHEEL_DATES.forEach((item, i)=>{
+  const lbl = document.createElement("div");
+  lbl.className = "wheel-label";
+  lbl.style.transform = `translateY(-50%) rotate(${i * 60 - 60}deg)`;
+  lbl.textContent = item.short;
+  wheelDisc.append(lbl);
+});
+
+spinBtn.onclick = ()=>{
+  if(wheelSpinning) return;
+  wheelSpinning = true;
+  spinBtn.disabled = true;
+  wheelResult.textContent = "Spinning for our 2027 plan…";
+  const pick = Math.floor(Math.random() * WHEEL_DATES.length);
+  const targetMod = (360 - (pick * 60 + 30)) % 360;
+  const currentMod = wheelAngle % 360;
+  const extra = (targetMod - currentMod + 360) % 360;
+  wheelAngle += 360 * 5 + extra;
+  wheelDisc.style.transform = `rotate(${wheelAngle}deg)`;
+  setTimeout(()=>{
+    wheelSpinning = false;
+    spinBtn.disabled = false;
+    wheelResult.textContent = WHEEL_DATES[pick].full;
+    burst(innerWidth/2, innerHeight*0.42, 70);
+  }, 4050);
+};
+
+// 10. Redeemable Love Coupons (saved in browser)
+const couponGrid = document.getElementById("coupon-grid");
+let claimedSet = new Set();
+try{
+  const savedC = JSON.parse(localStorage.getItem("ud_coupons_2027") || "[]");
+  claimedSet = new Set(savedC);
+}catch(e){}
+
+COUPONS.forEach(c=>{
+  const card = document.createElement("div");
+  card.className = "coupon" + (claimedSet.has(c.id) ? " claimed" : "");
+  card.setAttribute("role","button");
+  card.tabIndex = 0;
+  card.innerHTML =
+    `<div class="coupon-tag">${c.tag}</div>` +
+    `<h3>${c.title}</h3>` +
+    `<p>${c.desc}</p>` +
+    `<div class="coupon-stamp">CLAIMED ♥</div>`;
+  function toggleCoupon(){
+    const nowClaimed = card.classList.toggle("claimed");
+    if(nowClaimed){
+      claimedSet.add(c.id);
+      burst(innerWidth/2, innerHeight*0.45, 55);
+    }else{
+      claimedSet.delete(c.id);
+    }
+    try{ localStorage.setItem("ud_coupons_2027", JSON.stringify([...claimedSet])); }catch(e){}
+  }
+  card.onclick = toggleCoupon;
+  card.onkeydown = (e)=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleCoupon(); } };
+  couponGrid.append(card);
+});
+
+// 11. Twelve Little Promises + Progress Tracker
+const openedMonths = new Set();
+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").forEach((m, i)=>{
+  const b = document.createElement("button");
+  b.textContent = m;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = ()=>{
+    [...monthsEl.children].forEach(c => c.setAttribute("aria-pressed", c === b));
+    promiseEl.textContent = PROMISES[i];
+    openedMonths.add(i);
+    document.getElementById("promise-progress").textContent =
+      openedMonths.size === 12
+        ? "12 / 12 opened — every single one is yours for 2027 ✨"
+        : openedMonths.size + " / 12 promises opened";
+    if(openedMonths.size === 12) heartBurst(innerWidth/2, innerHeight*0.32);
+    else burst(innerWidth/2, innerHeight*0.34, 60);
+  };
+  monthsEl.append(b);
+});
+
+// 12. 2027 Couple Bucket List (saved in browser)
+const bucketListEl = document.getElementById("bucket-list");
+const bucketFillEl = document.getElementById("bucket-fill");
+const bucketStatusEl = document.getElementById("bucket-status");
+let checkedBucket = new Set();
+try{
+  const savedB = JSON.parse(localStorage.getItem("ud_bucket_2027") || "[]");
+  checkedBucket = new Set(savedB);
+}catch(e){}
+
+function renderBucketProgress(){
+  const pct = Math.round((checkedBucket.size / BUCKET_ITEMS.length) * 100);
+  bucketFillEl.style.width = pct + "%";
+  bucketStatusEl.textContent =
+    checkedBucket.size === BUCKET_ITEMS.length
+      ? "All " + BUCKET_ITEMS.length + " goals locked in for our best year yet ✨"
+      : checkedBucket.size + " of " + BUCKET_ITEMS.length + " selected for 2027";
+}
+
+BUCKET_ITEMS.forEach((text, i)=>{
+  const row = document.createElement("div");
+  row.className = "bucket-item" + (checkedBucket.has(i) ? " checked" : "");
+  row.setAttribute("role","checkbox");
+  row.setAttribute("aria-checked", checkedBucket.has(i) ? "true" : "false");
+  row.tabIndex = 0;
+  row.innerHTML = `<div class="bucket-check">${checkedBucket.has(i) ? "✓" : ""}</div><span>${text}</span>`;
+  function toggleItem(){
+    const on = row.classList.toggle("checked");
+    row.setAttribute("aria-checked", on ? "true" : "false");
+    row.querySelector(".bucket-check").textContent = on ? "✓" : "";
+    if(on){
+      checkedBucket.add(i);
+      burst(innerWidth/2, innerHeight*0.48, 45);
+    }else{
+      checkedBucket.delete(i);
+    }
+    try{ localStorage.setItem("ud_bucket_2027", JSON.stringify([...checkedBucket])); }catch(e){}
+    renderBucketProgress();
+  }
+  row.onclick = toggleItem;
+  row.onkeydown = (e)=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleItem(); } };
+  bucketListEl.append(row);
+});
+renderBucketProgress();
+// === PART 5 of 5 (Final): Midnight Hug, Sky Lanterns, Midnight Toast, Bonus Fortune Cookie & Couple Quiz, UPI Copy, Anniversary Dialog & Midnight Unlock ===
+
+// 13. Hold for a Midnight Hug
+const hugBtn = document.getElementById("hug-btn");
+const hugFill = document.getElementById("hug-fill");
+const hugMsg = document.getElementById("hug-msg");
+let hugTimer = null;
+let hugPct = 0;
+
+function startHug(e){
+  e.preventDefault();
+  if(hugTimer) return;
+  hugMsg.textContent = "Holding you close…";
+  hugTimer = setInterval(()=>{
+    hugPct = Math.min(100, hugPct + 4);
+    hugFill.style.width = hugPct + "%";
+    if(hugPct >= 100){
+      clearInterval(hugTimer);
+      hugTimer = null;
+      hugMsg.textContent = "Warmest, longest 2027 hug delivered! ♥";
+      heartBurst(innerWidth/2, innerHeight*0.4);
+      show(6);
+      setTimeout(()=>{ hugPct = 0; hugFill.style.width = "0%"; }, 2200);
+    }
+  }, 45);
+}
+
+function stopHug(){
+  if(hugTimer){
+    clearInterval(hugTimer);
+    hugTimer = null;
+    if(hugPct < 100){
+      hugPct = 0;
+      hugFill.style.width = "0%";
+      hugMsg.textContent = "Hold a little longer for the full hug ♥";
+    }
+  }
+}
+
+hugBtn.addEventListener("pointerdown", startHug);
+hugBtn.addEventListener("pointerup", stopHug);
+hugBtn.addEventListener("pointerleave", stopHug);
+hugBtn.addEventListener("pointercancel", stopHug);
+
+// 14. Sky Lantern Wish Maker
+const lanternSky = document.getElementById("lantern-sky");
+function launchLantern(text){
+  const el = document.createElement("div");
+  el.className = "lantern";
+  el.style.left = (10 + Math.random()*78) + "vw";
+  el.textContent = "♥";
+  if(text){
+    const lbl = document.createElement("span");
+    lbl.textContent = text;
+    el.append(lbl);
+  }
+  lanternSky.append(el);
+  setTimeout(()=>el.remove(), 11800);
+}
+
+document.getElementById("wish-form").onsubmit = (e)=>{
+  e.preventDefault();
+  const inp = document.getElementById("wish-input");
+  const val = inp.value.trim();
+  launchLantern(val || "Our 2027 ✨");
+  inp.value = "";
+  document.getElementById("wish-status").textContent = "Your wish is floating into the 2027 sky ✨";
+  burst(innerWidth/2, innerHeight*0.5, 65);
+};
+
+// 15. Midnight Toast
+const toastGlasses = document.getElementById("toast-glasses");
+const toastBtn = document.getElementById("toast-btn");
+const toastMsg = document.getElementById("toast-msg");
+let toastCount = 0;
+
+toastBtn.onclick = ()=>{
+  toastCount++;
+  toastGlasses.classList.remove("clink");
+  void toastGlasses.offsetWidth;
+  toastGlasses.classList.add("clink");
+  setTimeout(()=>toastGlasses.classList.remove("clink"), 650);
+  toastMsg.textContent = toastCount === 1
+    ? "Cheers to soft days, big dreams, and never letting go! 🥂"
+    : "Toast #" + toastCount + " — to forever with you, Deebyasa & Uttam! ✨";
+  heartBurst(innerWidth/2, innerHeight*0.35);
+  show(7);
+};
+
+// 16. Bonus Creative Sections: 2027 Fortune Cookie + Mini Couple Quiz (inserted right before footer)
+(function injectBonusSections(){
+  const footerEl = document.querySelector("#reveal-content footer");
+  if(!footerEl) return;
+
+  // Bonus A: 2027 Fortune Cookie
+  const fortuneSec = document.createElement("section");
+  fortuneSec.innerHTML = `
+    <div class="glass-card fade-up">
+      <div style="font-size:2.4rem;margin-bottom:.4rem" aria-hidden="true">🥠</div>
+      <h2>Crack a 2027 fortune</h2>
+      <div class="divider"></div>
+      <p class="sub-quote" style="margin-bottom:1.1rem">A tiny prophecy for the two of you this year.</p>
+      <button id="fortune-btn" type="button" style="background:var(--gold);color:var(--deep);border-color:var(--gold)">Crack cookie ✨</button>
+      <p id="fortune-out" class="note-box" style="margin-top:1.2rem" aria-live="polite">Tap to crack open your 2027 fortune…</p>
+    </div>
+  `;
+
+  // Bonus B: Mini Couple Quiz
+  const quizSec = document.createElement("section");
+  quizSec.className = "alt-sec";
+  quizSec.innerHTML = `
+    <div class="glass-card fade-up">
+      <h2>Quick us-quiz</h2>
+      <div class="divider"></div>
+      <p id="quiz-q" style="font:300 1.25rem/1.5 Fraunces,serif;margin-bottom:1.1rem"></p>
+      <div id="quiz-opts" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:1rem"></div>
+      <p id="quiz-fb" style="min-height:1.6rem;font:300 italic 1.05rem Fraunces,serif;color:var(--gold)" aria-live="polite"></p>
+      <button id="quiz-next" type="button" style="display:none;margin-top:.6rem">Next question →</button>
+    </div>
+  `;
+
+  footerEl.parentElement.insertBefore(fortuneSec, footerEl);
+  footerEl.parentElement.insertBefore(quizSec, footerEl);
+
+  // Wire Fortune Cookie
+  let fIdx = 0;
+  document.getElementById("fortune-btn").onclick = ()=>{
+    document.getElementById("fortune-out").textContent = "“" + FORTUNES[fIdx] + "”";
+    fIdx = (fIdx + 1) % FORTUNES.length;
+    burst(innerWidth/2, innerHeight*0.44, 60);
+  };
+
+  // Wire Mini Couple Quiz
+  let qIdx = 0;
+  let qScore = 0;
+  const qText = document.getElementById("quiz-q");
+  const qOpts = document.getElementById("quiz-opts");
+  const qFb = document.getElementById("quiz-fb");
+  const qNext = document.getElementById("quiz-next");
+
+  function renderQuiz(){
+    const cur = QUIZ_QS[qIdx];
+    qText.textContent = `Q${qIdx + 1}/${QUIZ_QS.length}: ${cur.q}`;
+    qOpts.innerHTML = "";
+    qFb.textContent = "";
+    qNext.style.display = "none";
+    cur.opts.forEach((opt, oi)=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt;
+      b.onclick = ()=>{
+        [...qOpts.children].forEach(x => x.disabled = true);
+        if(oi === cur.ans){
+          qScore++;
+          b.style.background = "var(--gold)";
+          b.style.color = "var(--deep)";
+          b.style.borderColor = "var(--gold)";
+          qFb.textContent = cur.reply;
+          burst(innerWidth/2, innerHeight*0.42, 60);
+        }else{
+          b.style.opacity = ".5";
+          qFb.textContent = "Close! " + cur.reply;
+        }
+        qNext.textContent = qIdx < QUIZ_QS.length - 1 ? "Next question →" : "See result ✨";
+        qNext.style.display = "inline-block";
+      };
+      qOpts.append(b);
+    });
+  }
+
+  qNext.onclick = ()=>{
+    if(qIdx < QUIZ_QS.length - 1){
+      qIdx++;
+      renderQuiz();
+    }else{
+      qText.textContent = `Score: ${qScore} / ${QUIZ_QS.length} ♥`;
+      qOpts.innerHTML = "";
+      qFb.textContent = "Whether 3/3 or 0/3, you’re still stuck with me all through 2027!";
+      qNext.textContent = "Play again";
+      qNext.onclick = ()=>{
+        qIdx = 0;
+        qScore = 0;
+        renderQuiz();
+      };
+      heartBurst(innerWidth/2, innerHeight*0.38);
+    }
+  };
+
+  renderQuiz();
+})();
+
+// 17. Copy UPI Button (Ultra-Tiny Donation Section)
 const copyBtn = document.getElementById("copy-upi");
-copyBtn.onclick=()=>{
+copyBtn.onclick = ()=>{
   const num = document.getElementById("upi-num").textContent;
   navigator.clipboard?.writeText(num).then(()=>{
-    copyBtn.textContent="copied!";
-    setTimeout(()=>copyBtn.textContent="copy",1500);
+    copyBtn.textContent = "copied!";
+    setTimeout(()=>copyBtn.textContent = "copy", 1500);
   }).catch(()=>{
-    copyBtn.textContent="8100256199";
+    copyBtn.textContent = "8100256199";
   });
 };
 
-// Photos
-const PHOTOS = [
-  "photo1.jpeg",
-  "photo2.jpeg",
-  "photo3.jpeg"
-];
-PHOTOS.forEach(src=>{const im=new Image(); im.src=src; im.alt="Us"; photos.append(im)});
-
+// 18. Anniversary Dialog
 function openUs(){
-  const n=new Date(), today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
-  let y=n.getFullYear(); if(Date.UTC(y,8,22)<today) y++;
-  const left=Math.round((Date.UTC(y,8,22)-today)/864e5);
-  since.textContent=Math.round((today-Date.UTC(2023,8,22))/864e5);
-  next.textContent=left||"Today!";
-  const k=y-2023, nth=k+(["th","st","nd","rd"][k%100>10&&k%100<14?0:k%10]||"th");
-  nextlabel.textContent=left?"days until our "+nth+" anniversary":"Happy "+nth+" anniversary!";
-  if(!us.open) us.showModal();
+  const n = new Date();
+  const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  let y = n.getFullYear();
+  if(Date.UTC(y, 8, 22) < today) y++;
+  const left = Math.round((Date.UTC(y, 8, 22) - today) / 864e5);
+  document.getElementById("since").textContent = Math.round((today - Date.UTC(2023, 8, 22)) / 864e5);
+  document.getElementById("next").textContent = left || "Today!";
+  const k = y - 2023;
+  const nth = k + (["th","st","nd","rd"][k%100 > 10 && k%100 < 14 ? 0 : k%10] || "th");
+  document.getElementById("nextlabel").textContent = left
+    ? "days until our " + nth + " anniversary"
+    : "Happy " + nth + " anniversary!";
+  if(!usDialog.open) usDialog.showModal();
 }
-usbtn.onclick=openUs;
+usBtn.onclick = openUs;
 
+// 19. Scroll Fade-In Observer
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("in");
+  });
+}, {threshold:0.1});
+
+function observeReveals(){
+  document.querySelectorAll(".fade-up").forEach(el => io.observe(el));
+}
+
+// 20. Midnight Unlock & Live Countdown
 function revealAll(){
   if(unlocked) return;
   unlocked = true;
   document.body.classList.remove("locked");
-  count.textContent="Happy New Year!";
-  line.textContent="2027 is here, and it’s ours.";
-  if(usbtn.hidden){usbtn.hidden=false;}
-  show(20);
+  countEl.innerHTML = '<div class="hny-banner">Happy New Year, 2027! ✨</div>';
+  lineEl.textContent = "2027 is here, and it’s ours.";
+  usBtn.hidden = false;
+  requestAnimationFrame(()=>{
+    initScratch();
+    observeReveals();
+  });
+  heartBurst(innerWidth/2, innerHeight*0.3);
+  show(26);
+  setTimeout(()=>launchLantern("Happy 2027 ♥"), 900);
+  setTimeout(()=>launchLantern("Uttam & Deebyasa"), 2300);
+  setTimeout(()=>launchLantern("Forever Us ✨"), 3900);
 }
 
-const target=new Date(2027,0,1).getTime();
+const target = new Date(2027, 0, 1).getTime();
 function tick(){
-  const d=target-Date.now();
-  if(d<=0){
+  const d = target - Date.now();
+  if(d <= 0){
     revealAll();
     return;
   }
-  const s=Math.ceil(d/1000), pad=n=>String(n).padStart(2,"0");
-  const days=s/86400|0;
-  count.textContent=(days?days+"d ":"")+pad(s/3600%24|0)+"h "+pad(s/60%60|0)+"m "+pad(s%60)+"s";
+  const s = Math.ceil(d / 1000);
+  const pad = n => String(n).padStart(2, "0");
+  const days = s / 86400 | 0;
+  const hrs = (s / 3600 % 24) | 0;
+  const mins = (s / 60 % 60) | 0;
+  const secs = s % 60;
+  countEl.innerHTML =
+    (days ? `<div class="tbox"><b>${days}</b><small>Days</small></div>` : "") +
+    `<div class="tbox"><b>${pad(hrs)}</b><small>Hours</small></div>` +
+    `<div class="tbox"><b>${pad(mins)}</b><small>Mins</small></div>` +
+    `<div class="tbox"><b>${pad(secs)}</b><small>Secs</small></div>`;
 }
-tick(); setInterval(tick,1000);
-if(location.hash==="#preview"){revealAll(); openUs()}
+tick();
+setInterval(tick, 1000);
+
+// Instant preview mode: add #preview at the end of the URL to test the unlocked page right now
+if(location.hash === "#preview"){ revealAll(); }
 </script>
 </body>
 </html>
